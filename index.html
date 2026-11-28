@@ -17,9 +17,10 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-#stage{padding:24px 16px 72px}
+html{scroll-snap-type:y mandatory}
+#stage{padding:24px 16px}
 #deck{display:flex;flex-direction:column;align-items:center;gap:24px}
-.frame{position:relative;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(20,32,51,.06),0 12px 32px rgba(20,32,51,.08)}
+.frame{scroll-snap-align:center;scroll-snap-stop:always;position:relative;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(20,32,51,.06),0 12px 32px rgba(20,32,51,.08)}
 body.present{overflow:hidden}
 body.present #stage{position:fixed;inset:0;padding:0;display:flex;align-items:center;justify-content:center}
 body.present .frame:not(.active){display:none}
@@ -48,7 +49,7 @@ th{font-size:13px;color:var(--sub);font-weight:700;background:var(--soft)}
 code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
 
 /* title */
-.title-slide{background:linear-gradient(135deg,#ffffff 0%,#f3f6ff 55%,#dfe8ff 100%);justify-content:center;border-left:10px solid var(--brand)}
+.title-slide{background:var(--paper);justify-content:center;border-left:10px solid var(--brand)}
 .title-slide h1{color:var(--ink);font-size:54px}
 .title-slide .kicker{color:var(--brand)}
 .title-slide p{color:var(--sub);font-size:18px}
@@ -113,6 +114,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 @media print{
   @page{size:1280px 720px;margin:0}
+  html{scroll-snap-type:none}
   html,body{background:#fff}
   body.present{overflow:visible}
   #stage,body.present #stage{position:static;display:block;padding:0}
@@ -604,11 +606,11 @@ RETURN DISTINCT api.path</pre>
   var i=0, present=false;
   function fit(){
     var s=present ? Math.min(window.innerWidth/1280, window.innerHeight/720)*0.96
-                  : Math.min(1, (document.documentElement.clientWidth-32)/1280);
+                  : Math.min((document.documentElement.clientWidth-32)/1280, (window.innerHeight-48)/720);
     frames.forEach(function(f,k){ f.style.width=(1280*s)+'px'; f.style.height=(720*s)+'px'; slides[k].style.transform='scale('+s+')'; });
   }
   function current(){ // slide nearest viewport top in scroll mode
-    var best=0,bd=1e9; frames.forEach(function(f,k){ var d=Math.abs(f.getBoundingClientRect().top-24); if(d<bd){bd=d;best=k;} }); return best;
+    var best=0,bd=1e9; frames.forEach(function(f,k){ var r=f.getBoundingClientRect(); var d=Math.abs(r.top+r.height/2-window.innerHeight/2); if(d<bd){bd=d;best=k;} }); return best;
   }
   function update(){
     count.textContent=(i+1)+' / '+slides.length;
@@ -624,7 +626,7 @@ RETURN DISTINCT api.path</pre>
     present=p; document.body.classList.toggle('present',p);
     modeBtn.textContent=p?'☰ 스크롤 보기':'▶ 발표 모드';
     fit(); show(i);
-    if(!p) frames[i].scrollIntoView({block:'start'});
+    if(!p) frames[i].scrollIntoView({block:'center'});
   }
   modeBtn.onclick=function(){ setMode(!present); };
   document.getElementById('prev').onclick=function(){show(i-1)};
