@@ -17,10 +17,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#deck{width:1280px;height:720px;position:relative;transform-origin:center center}
-.slide{position:absolute;inset:0;background:var(--paper);border-radius:6px;box-shadow:0 2px 6px rgba(20,32,51,.06),0 12px 32px rgba(20,32,51,.08);padding:56px 64px 48px;display:none;flex-direction:column;overflow:hidden}
-.slide.active{display:flex}
+#stage{padding:24px 16px 72px}
+#deck{display:flex;flex-direction:column;align-items:center;gap:24px}
+.frame{position:relative;flex:none;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(20,32,51,.06),0 12px 32px rgba(20,32,51,.08)}
+body.present{overflow:hidden}
+body.present #stage{position:fixed;inset:0;padding:0;display:flex;align-items:center;justify-content:center}
+body.present .frame:not(.active){display:none}
+.slide{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--paper);padding:56px 64px 48px;display:flex;flex-direction:column;overflow:hidden}
 .slide header{margin-bottom:26px}
 .kicker{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--brand);text-transform:uppercase;margin-bottom:8px}
 h1{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
@@ -101,18 +104,21 @@ svg text{font-family:Pretendard,sans-serif}
 .bar i{display:block;height:100%;background:var(--brand)}
 
 /* nav */
-#nav{position:fixed;right:18px;top:10px;opacity:.35;transition:opacity .2s;display:flex;gap:8px;align-items:center;color:var(--sub);font-size:13px;z-index:5}
-#nav button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;width:34px;height:30px;cursor:pointer;font-size:15px}
-#nav:hover{opacity:1}
+#nav{position:fixed;right:18px;bottom:16px;background:rgba(255,255,255,.92);padding:6px 8px;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,32,51,.1);display:flex;gap:8px;align-items:center;color:var(--sub);font-size:13px;z-index:5}
+#nav button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;min-width:34px;height:30px;padding:0 8px;cursor:pointer;font-size:15px}
+#nav #mode{font-size:13px;font-weight:600;color:var(--brand)}
+body:not(.present) #prev,body:not(.present) #next{display:none}
 #nav button:hover{background:var(--brand-soft)}
 #progress{position:fixed;left:0;top:0;height:3px;background:var(--brand);transition:width .2s;z-index:5}
 
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:#fff}
-  #stage{position:static;display:block}
-  #deck{transform:none!important;width:auto;height:auto}
-  .slide{position:relative;display:flex!important;width:1280px;height:720px;border-radius:0;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.present{overflow:visible}
+  #stage,body.present #stage{position:static;display:block;padding:0}
+  #deck{display:block}
+  .frame,body.present .frame:not(.active){display:block!important;width:1280px!important;height:720px!important;border-radius:0;box-shadow:none}
+  .slide{position:relative;transform:none!important;border-radius:0;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #nav,#progress{display:none}
 }
 </style>
@@ -588,33 +594,55 @@ RETURN DISTINCT api.path</pre>
 
 </div></div>
 
-<div id="nav"><button id="prev" aria-label="이전">‹</button><span id="count"></span><button id="next" aria-label="다음">›</button></div>
+<div id="nav"><button id="prev" aria-label="이전">‹</button><span id="count"></span><button id="next" aria-label="다음">›</button><button id="mode">▶ 발표 모드</button></div>
 
 <script>
 (function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var deck=document.getElementById('deck'), count=document.getElementById('count'), bar=document.getElementById('progress');
-  var i=0;
-  try{ var h=parseInt(location.hash.slice(1),10); if(h>0&&h<=slides.length) i=h-1; }catch(e){}
-  function fit(){ var s=Math.min(window.innerWidth/1280, (window.innerHeight)/720)*0.96; deck.style.transform='scale('+s+')'; }
-  function show(n){
-    i=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(s,k){ s.classList.toggle('active',k===i); });
+  var deck=document.getElementById('deck'), count=document.getElementById('count'), bar=document.getElementById('progress'), modeBtn=document.getElementById('mode');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var frames=slides.map(function(sl){ var f=document.createElement('div'); f.className='frame'; sl.parentNode.insertBefore(f,sl); f.appendChild(sl); return f; });
+  var i=0, present=false;
+  function fit(){
+    var s=present ? Math.min(window.innerWidth/1280, window.innerHeight/720)*0.96
+                  : Math.min(1, (document.documentElement.clientWidth-32)/1280);
+    frames.forEach(function(f,k){ f.style.width=(1280*s)+'px'; f.style.height=(720*s)+'px'; slides[k].style.transform='scale('+s+')'; });
+  }
+  function current(){ // slide nearest viewport top in scroll mode
+    var best=0,bd=1e9; frames.forEach(function(f,k){ var d=Math.abs(f.getBoundingClientRect().top-24); if(d<bd){bd=d;best=k;} }); return best;
+  }
+  function update(){
     count.textContent=(i+1)+' / '+slides.length;
     bar.style.width=((i+1)/slides.length*100)+'%';
-    try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
   }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    frames.forEach(function(f,k){ f.classList.toggle('active',k===i); });
+    update();
+  }
+  function setMode(p){
+    if(!present) i=current();
+    present=p; document.body.classList.toggle('present',p);
+    modeBtn.textContent=p?'☰ 스크롤 보기':'▶ 발표 모드';
+    fit(); show(i);
+    if(!p) frames[i].scrollIntoView({block:'start'});
+  }
+  modeBtn.onclick=function(){ setMode(!present); };
   document.getElementById('prev').onclick=function(){show(i-1)};
   document.getElementById('next').onclick=function(){show(i+1)};
   document.addEventListener('keydown',function(e){
-    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();show(i+1);}
-    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();show(i-1);}
+    if(e.key==='f'||e.key==='F'){ setMode(!present); return; }
+    if(e.key==='Escape'&&present){ setMode(false); return; }
+    if(!present) return;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();show(i+1);}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();show(i-1);}
     else if(e.key==='Home') show(0); else if(e.key==='End') show(slides.length-1);
   });
   var x0=null;
   document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  document.addEventListener('touchend',function(e){ if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); x0=null; });
-  window.addEventListener('resize',fit); fit(); show(i);
+  document.addEventListener('touchend',function(e){ if(!present||x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); x0=null; });
+  window.addEventListener('scroll',function(){ if(!present){ i=current(); update(); } },{passive:true});
+  window.addEventListener('resize',fit);
+  fit(); show(0);
 })();
 </script>
 </body>
