@@ -112,6 +112,93 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 #nav button:hover{background:var(--brand-soft)}
 #progress{position:fixed;left:0;top:0;height:3px;background:var(--brand);transition:width .2s;z-index:5}
 
+/* v2 diagram styles */
+.slide.c>header{margin-bottom:auto}
+.slide.c::after{content:"";margin-top:auto;padding-bottom:28px}
+.road{display:flex;gap:0}
+.road .st{flex:1;height:96px;padding:14px 16px 0 34px;background:#f1f3f7;color:var(--ink);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%);margin-right:-14px}
+.road .st:first-child{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);padding-left:20px}
+.road .st b{display:block;font-size:16px;margin-top:2px}
+.road .st small{font-size:12.5px;color:var(--sub)}
+.road .st .n{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sub)}
+.road .st.d{background:#e6eaf1}
+.road .st.d .n::after{content:" ✓ DONE";color:var(--teal)}
+.road .st.now{background:var(--brand);color:#fff}
+.road .st.now small,.road .st.now .n{color:#dbe4ff}
+.road .st.nx{background:#f7f8fb;color:#7a8597}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px;background:#fff;border:1px solid var(--line);margin:3px 2px}
+.chip.p{background:var(--p1s);border-color:#d6cbff;color:var(--p1)}
+.doc{border-radius:12px;padding:18px 20px;border:1.5px solid var(--line);background:#fff}
+.big-arrow{font-size:34px;color:#b6bfcd;display:flex;align-items:center;justify-content:center}
+.ax{display:flex;flex-direction:column;gap:4px}
+.ax b{font-size:18px}
+.ax span{font-size:14px;color:var(--sub)}
+.ax .k{font-size:12px;font-weight:800;letter-spacing:.08em}
+/* persona v2 */
+.pc{border-radius:14px;padding:20px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:10px;border-top:6px solid}
+.pc .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.pc h3{font-size:19px;margin:0}
+.pc .role{font-size:13px;font-weight:700}
+.pc .chips{display:flex;flex-direction:column;gap:6px}
+.pc .chips span{font-size:14.5px;padding:10px 12px;border-radius:8px;background:var(--soft)}
+.pc .owner{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--human);border-top:1px dashed var(--line);padding-top:10px}
+/* gantt */
+.gantt{position:relative;display:grid;grid-template-columns:200px repeat(10,1fr);row-gap:7px;align-items:center}
+.gantt .gl{position:absolute;inset:0;display:grid;grid-template-columns:200px repeat(10,1fr);pointer-events:none}
+.gantt .gl div{border-left:1px dashed #e3e7ee}
+.gantt .gl div:first-child{border:0}
+.gantt .gl .g{background:rgba(232,89,12,.06)}
+.gantt .lbl{grid-column:1;font-size:13.5px;font-weight:600;padding-right:10px}
+.gantt .hd{font-size:12px;font-weight:800;color:var(--sub);text-align:center}
+.gantt .wk{font-size:12px;font-weight:800;color:var(--brand);text-align:center;background:var(--brand-soft);border-radius:6px;padding:3px 0;margin:0 3px}
+.gantt .b{height:24px;border-radius:6px;margin:0 3px;font-size:11.5px;font-weight:700;color:#fff;display:flex;align-items:center;padding-left:8px;position:relative;z-index:1}
+.gantt .ms{position:relative;z-index:1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--human);justify-self:center;white-space:nowrap}
+.gantt .ms i{width:16px;height:16px;background:var(--human);transform:rotate(45deg);border-radius:2px;display:inline-block}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--sub);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* gates */
+.gpipe{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr 70px 1fr;align-items:center}
+.gpipe .bx{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-size:15px;font-weight:700}
+.gpipe .bx small{display:block;font-size:12px;font-weight:600;color:var(--sub);margin-top:2px}
+.gpipe .gt{display:flex;flex-direction:column;align-items:center;position:relative}
+.gpipe .gt::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;border-top:2px solid #c9d0db;z-index:0}
+.gpipe .dia{width:44px;height:44px;background:var(--human);transform:rotate(45deg);border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 0 0 5px #fff}
+.gpipe .dia span{transform:rotate(-45deg);color:#fff;font-weight:800;font-size:14px}
+.gcards{display:grid;grid-template-columns:1fr 2fr 2fr 2fr 1fr;gap:14px;margin-top:14px}
+.gcard{background:var(--human-soft);border:1.5px solid #ffd2b5;border-radius:12px;padding:14px 16px;position:relative}
+.gcard::before{content:"";position:absolute;left:50%;top:-15px;height:14px;border-left:2px dotted var(--human)}
+.gcard h3{font-size:16px;color:var(--human);margin-bottom:6px}
+.gcard dl{display:grid;grid-template-columns:40px 1fr;gap:3px 6px;font-size:13px;line-height:1.45}
+.gcard dt{font-weight:700;color:var(--sub)}
+/* stacked progress */
+.sbar{display:flex;height:38px;border-radius:7px;overflow:hidden;background:#f1f3f7}
+.sbar span{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#fff}
+.srow{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.state{display:flex}
+.state .st{flex:1;padding:12px 14px 12px 30px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-right:-12px;color:#fff}
+.state .st:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:16px}
+.state .st b{display:block;font-size:15px}
+.state .st small{font-size:12px;opacity:.9}
+/* qa flow */
+.qf{display:grid;grid-template-columns:1fr 30px 1.3fr 30px 1.4fr 30px 1.2fr 30px 1fr;align-items:center}
+.qn{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:20px 14px;text-align:center;font-size:14.5px;font-weight:700}
+.qn small{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:3px}
+.qa{color:#b6bfcd;font-size:22px;text-align:center}
+.tile{border-radius:14px;padding:20px;background:var(--soft);border:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.tile .ic{font-size:28px}
+.tile b{font-size:16px;display:block;margin-bottom:2px}
+.tile span{font-size:13.5px;color:var(--sub)}
+/* risk */
+.rk{display:grid;grid-template-columns:1fr 36px 1.25fr;align-items:center;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rk .r{padding:24px 18px;background:#fff5f5;font-weight:700;font-size:14.5px;height:100%;display:flex;align-items:center;gap:8px}
+.rk .m{padding:14px 16px;font-size:14px}
+.rk .ar{color:#b6bfcd;text-align:center;font-size:18px}
+.check{list-style:none}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:13px 0;font-size:16px;border-bottom:1px dashed var(--line);font-size:15px}
+.check li:last-child{border:0}
+.check li i{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #c3cad6;margin-top:3px}
+.check.h li i{border-color:var(--human)}
+
 @media print{
   @page{size:1280px 720px;margin:0}
   html{scroll-snap-type:none}
@@ -128,52 +215,48 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 <body>
 <div id="progress"></div>
 <div id="stage"><div id="deck">
-
 <!-- 1. 표지 -->
 <section class="slide title-slide">
   <div class="kicker">MyData Project · Delivery Plan (Draft)</div>
   <h1>AI-Driven 마이데이터 개발 수행 계획</h1>
-  <p style="margin-top:16px">설계 산출물을 AI가 읽는 Spec으로 바꾸고, 페르소나 기반 루프로 개발·검증하며,<br>코드 그래프로 의존성과 진척을 추적한다</p>
+  <p style="margin-top:16px">설계 → AI가 읽는 Spec → 페르소나 루프 개발 → 코드 그래프로 추적</p>
   <div class="pillars">
     <span>SDD · Spec-Driven Development</span>
     <span>Harness Engineering</span>
     <span>Loop Engineering</span>
   </div>
-  <div class="foot"><span>초안 v0.1 · 2026.11</span><span>내부 검토용</span></div>
+  <div class="foot"><span>초안 v0.2 · 2026.11</span><span>내부 검토용</span></div>
 </section>
 
 <!-- 2. 현재 위치 -->
-<section class="slide">
+<section class="slide c">
   <header><div class="kicker">Where we are</div><h2>설계까지 끝났다. 이제 산출물을 AI의 입력으로 바꾼다</h2></header>
-  <div class="flow">
-    <div class="step done"><div class="n">STEP 1</div><b>요구사항 정의</b><small>업무 요구사항 · 마이데이터 규제/표준 요건</small></div>
-    <div class="arrow">›</div>
-    <div class="step done"><div class="n">STEP 2</div><b>기능 목록</b><small>기능 분해 · 우선순위</small></div>
-    <div class="arrow">›</div>
-    <div class="step done"><div class="n">STEP 3</div><b>프로그램 설계</b><small>화면·API·배치·테이블 설계</small></div>
-    <div class="arrow">›</div>
-    <div class="step now"><div class="n">STEP 4 · 2주</div><b>AI-Readable Spec & Task</b><small>설계를 구조화된 Spec으로 변환하고 실행 가능한 Task로 분해</small></div>
-    <div class="arrow">›</div>
-    <div class="step"><div class="n">STEP 5</div><b>AI 개발 루프</b><small>페르소나 에이전트가 Task 단위로 구현·테스트·리뷰</small></div>
-    <div class="arrow">›</div>
-    <div class="step"><div class="n">STEP 6</div><b>Code Graph · QA</b><small>인덱싱 → 의존성·진척 추적 → QA 투입 대비</small></div>
+  <div class="road">
+    <div class="st d"><div class="n">01</div><b>요구사항 정의</b></div>
+    <div class="st d"><div class="n">02</div><b>기능 목록</b></div>
+    <div class="st d"><div class="n">03</div><b>프로그램 설계</b></div>
+    <div class="st now"><div class="n">04 · NOW · 2주</div><b>Spec & Task</b><small>AI-Readable</small></div>
+    <div class="st nx"><div class="n">05</div><b>AI 개발 루프</b><small>Task 단위</small></div>
+    <div class="st nx"><div class="n">06</div><b>Code Graph · QA</b><small>추적 · 검증</small></div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:34px">
-    <div class="card">
-      <h3>왜 Spec이 따로 필요한가</h3>
-      <ul class="dots">
-        <li>사람용 설계서는 맥락과 암묵지를 전제한다. LLM은 적힌 것만 안다</li>
-        <li>입력·출력·규칙·예외·수용기준이 빠지면 AI가 그럴듯하게 <b>지어낸다</b></li>
-        <li>Spec ID를 기준으로 Task · 코드 · 테스트를 끝까지 추적할 수 있다</li>
-      </ul>
+
+  <div style="display:grid;grid-template-columns:1fr 90px 1.25fr;gap:0;margin-top:40px;align-items:stretch">
+    <div class="doc" style="background:var(--soft)">
+      <div class="kicker" style="color:var(--sub)">FOR HUMANS</div>
+      <h3 style="font-size:20px">📄 설계서</h3>
+      <div style="margin-top:8px">
+        <span class="chip">맥락 전제</span><span class="chip">암묵지</span><span class="chip">자연어 서술</span><span class="chip">예외 누락 가능</span>
+      </div>
+      <p class="sub" style="margin-top:14px;font-size:14px">LLM은 적힌 것만 안다 → 빈칸은 <b style="color:var(--ink)">지어낸다</b></p>
     </div>
-    <div class="card">
-      <h3>원칙</h3>
-      <ul class="dots">
-        <li><b>Spec이 단일 진실 원천(SSOT)</b>이다. 코드가 Spec과 다르면 코드가 틀린 것</li>
-        <li>AI는 실행하고, <b>사람은 판단한다</b>. 승인 게이트는 사람이 맡는다</li>
-        <li>모든 산출물은 기계가 검증할 수 있는 형태로 남긴다</li>
-      </ul>
+    <div class="big-arrow">➜</div>
+    <div class="doc" style="border:2px solid var(--p1);background:var(--p1s)">
+      <div class="kicker" style="color:var(--p1)">FOR AI · SSOT</div>
+      <h3 style="font-size:20px">🧾 Spec <span class="mono" style="font-size:13px;color:var(--p1)">SPEC-ID</span></h3>
+      <div style="margin-top:8px">
+        <span class="chip p">목적</span><span class="chip p">입력 / 출력</span><span class="chip p">비즈니스 규칙</span><span class="chip p">예외 · 오류코드</span><span class="chip p">표준 규격 참조</span><span class="chip p">수용기준 (GWT)</span>
+      </div>
+      <p class="sub" style="margin-top:14px;font-size:14px">Spec ID 하나로 Task · 코드 · 테스트까지 끝까지 추적</p>
     </div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>02</span></div>
@@ -181,128 +264,123 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 3. 3대 축 -->
 <section class="slide">
-  <header><div class="kicker">Approach</div><h2>세 개의 축: 무엇을 만들지, 어떤 환경에서, 어떻게 반복할지</h2></header>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);flex:1">
-    <div class="card" style="border-top:5px solid var(--brand)">
-      <div class="kicker" style="margin-bottom:4px">WHAT</div>
-      <h3 style="font-size:22px">SDD</h3>
-      <p class="sub" style="margin-bottom:12px">Spec-Driven Development</p>
-      <ul class="dots">
-        <li>기능 단위 Spec: 목적 · I/O · 비즈니스 규칙 · 예외 · 수용기준</li>
-        <li>수용기준은 Given/When/Then 형식으로 작성해 바로 테스트가 되게 한다</li>
-        <li>마이데이터 표준 API 규격 · 용어집을 Spec이 직접 참조</li>
-        <li>Spec 변경은 PR로만, 이력이 남는다</li>
-      </ul>
-    </div>
-    <div class="card" style="border-top:5px solid var(--teal)">
-      <div class="kicker" style="margin-bottom:4px;color:var(--teal)">WHERE</div>
-      <h3 style="font-size:22px">Harness Engineering</h3>
-      <p class="sub" style="margin-bottom:12px">AI가 일하는 작업 환경 설계</p>
-      <ul class="dots">
-        <li><b>컨텍스트</b>: 규칙 파일, Spec 저장소, 코딩 컨벤션, 도메인 문서</li>
-        <li><b>도구</b>: 빌드 · 테스트 · 정적분석 · 마이데이터 Mock 서버</li>
-        <li><b>가드레일</b>: 금지 패턴, 개인정보·시크릿 차단, 권한 범위</li>
-        <li><b>검증</b>: CI 게이트, 커버리지, 계약 테스트</li>
-      </ul>
-    </div>
-    <div class="card" style="border-top:5px solid var(--human)">
-      <div class="kicker" style="margin-bottom:4px;color:var(--human)">HOW</div>
-      <h3 style="font-size:22px">Loop Engineering</h3>
-      <p class="sub" style="margin-bottom:12px">생성 → 검증 → 피드백의 반복 설계</p>
-      <ul class="dots">
-        <li>페르소나 에이전트가 역할을 나눠 서로의 산출물을 검증</li>
-        <li>종료 조건이 명확하다: 테스트 통과 + 리뷰 통과</li>
-        <li>재시도 상한을 넘으면 사람에게 <b>에스컬레이션</b></li>
-        <li>Spec 결함이 발견되면 Spec 루프로 되돌린다</li>
-      </ul>
-    </div>
+  <header style="margin-bottom:10px"><div class="kicker">Approach</div><h2>Spec을 넣으면, 하네스 안에서 루프가 돈다</h2></header>
+  <svg viewBox="0 0 1152 430" width="1152" height="430" role="img" aria-label="Spec이 하네스 안의 루프로 들어가 검증된 코드로 나오는 구조">
+    <defs>
+      <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f99ab"/></marker>
+      <marker id="a3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2457ff"/></marker>
+    </defs>
+    <!-- harness -->
+    <rect x="270" y="24" width="612" height="392" rx="22" fill="#f3fbf9" stroke="#0f9d8a" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="294" y="60" font-size="15" font-weight="800" fill="#0f9d8a" letter-spacing="1">HARNESS</text>
+    <text x="294" y="80" font-size="12.5" fill="#5b6678">AI가 일하는 환경</text>
+    <g font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f9d8a">
+      <rect x="430" y="12" width="76" height="26" rx="13" fill="#fff" stroke="#0f9d8a"/><text x="468" y="30">컨텍스트</text>
+      <rect x="514" y="12" width="58" height="26" rx="13" fill="#fff" stroke="#0f9d8a"/><text x="543" y="30">도구</text>
+      <rect x="580" y="12" width="76" height="26" rx="13" fill="#fff" stroke="#0f9d8a"/><text x="618" y="30">가드레일</text>
+      <rect x="664" y="12" width="58" height="26" rx="13" fill="#fff" stroke="#0f9d8a"/><text x="693" y="30">검증</text>
+      <rect x="730" y="12" width="58" height="26" rx="13" fill="#fff" stroke="#0f9d8a"/><text x="759" y="30">관측</text>
+    </g>
+    <!-- loop arcs -->
+    <g stroke="#2457ff" stroke-width="2.5" fill="none" marker-end="url(#a3b)">
+      <path d="M624.7,103.5 A130,130 0 0 1 704.7,242.1"/>
+      <path d="M656,326.4 A130,130 0 0 1 496,326.4"/>
+      <path d="M447.3,242.1 A130,130 0 0 1 527.3,103.5"/>
+    </g>
+    <text x="576" y="220" text-anchor="middle" font-size="26" font-weight="800" fill="#2457ff" letter-spacing="2">LOOP</text>
+    <text x="576" y="244" text-anchor="middle" font-size="12.5" fill="#5b6678">종료 = 테스트 + 리뷰 통과</text>
+    <g text-anchor="middle">
+      <rect x="506" y="70" width="140" height="50" rx="12" fill="#fff" stroke="#2457ff" stroke-width="1.5"/>
+      <text x="576" y="92" font-size="15" font-weight="800" fill="#152033">생성</text>
+      <text x="576" y="110" font-size="11.5" fill="#5b6678">테스트 선작성 · 구현</text>
+      <rect x="618" y="264" width="140" height="50" rx="12" fill="#fff" stroke="#2457ff" stroke-width="1.5"/>
+      <text x="688" y="286" font-size="15" font-weight="800" fill="#152033">검증</text>
+      <text x="688" y="304" font-size="11.5" fill="#5b6678">빌드 · 테스트 · 리뷰</text>
+      <rect x="394" y="264" width="140" height="50" rx="12" fill="#fff" stroke="#2457ff" stroke-width="1.5"/>
+      <text x="464" y="286" font-size="15" font-weight="800" fill="#152033">피드백</text>
+      <text x="464" y="304" font-size="11.5" fill="#5b6678">실패 로그 → 재시도</text>
+    </g>
+    <text x="576" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#e8590c">N회 초과 → 🧑 사람 에스컬레이션</text>
+    <!-- spec in -->
+    <rect x="30" y="170" width="180" height="108" rx="14" fill="#f1ecff" stroke="#7048e8" stroke-width="2"/>
+    <text x="120" y="208" text-anchor="middle" font-size="22" font-weight="800" fill="#7048e8">SPEC</text>
+    <text x="120" y="232" text-anchor="middle" font-size="12.5" fill="#5b6678">단일 진실 원천</text>
+    <text x="120" y="252" text-anchor="middle" font-size="12.5" fill="#5b6678">+ Task 목록</text>
+    <line x1="212" y1="224" x2="266" y2="224" stroke="#8f99ab" stroke-width="2" marker-end="url(#a3)"/>
+    <rect x="206" y="180" width="62" height="24" rx="12" fill="#e8590c"/><text x="237" y="197" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">G1·G2</text>
+    <!-- code out -->
+    <line x1="884" y1="224" x2="938" y2="224" stroke="#8f99ab" stroke-width="2" marker-end="url(#a3)"/>
+    <rect x="884" y="180" width="44" height="24" rx="12" fill="#e8590c"/><text x="906" y="197" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">G3</text>
+    <rect x="942" y="170" width="180" height="108" rx="14" fill="#e7f3ff" stroke="#1c7ed6" stroke-width="2"/>
+    <text x="1032" y="214" text-anchor="middle" font-size="20" font-weight="800" fill="#1c7ed6">검증된 코드</text>
+    <text x="1032" y="240" text-anchor="middle" font-size="12.5" fill="#5b6678">PR → main → Graph</text>
+  </svg>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px;margin-top:6px">
+    <div class="ax"><span class="k" style="color:var(--p1)">SDD · WHAT</span><span>무엇을 만들지는 <b style="color:var(--ink)">Spec</b>이 정한다</span></div>
+    <div class="ax"><span class="k" style="color:var(--teal)">HARNESS · WHERE</span><span>AI가 <b style="color:var(--ink)">실수하기 어려운 환경</b>을 만든다</span></div>
+    <div class="ax"><span class="k" style="color:var(--brand)">LOOP · HOW</span><span><b style="color:var(--ink)">생성 → 검증 → 피드백</b>을 통과할 때까지 반복</span></div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>03</span></div>
 </section>
 
 <!-- 4. 페르소나 -->
-<section class="slide">
-  <header><div class="kicker">Personas</div><h2>네 명의 AI 전문가 페르소나</h2></header>
+<section class="slide c">
+  <header><div class="kicker">Personas</div><h2>네 명의 AI 전문가, 각자 사람 Owner가 붙는다</h2></header>
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">
-    <div class="persona c1">
-      <div class="ic">🏦</div><h3>마이데이터 전문가</h3><div class="role">도메인 · 규격 수호자</div>
-      <ul class="dots">
-        <li>설계 → Spec 초안 작성</li>
-        <li>표준 API 규격, 전송요구 · 동의 · 인증 흐름 정합성 검증</li>
-        <li>정보제공 범위 · 개인신용정보 처리 기준 점검</li>
-        <li>구현 결과의 규격 적합성 최종 확인</li>
-      </ul>
-      <div class="out">산출물: Spec 문서, 도메인 용어집, 규격 체크리스트</div>
+    <div class="pc" style="border-top-color:var(--p1)">
+      <div class="ic" style="background:var(--p1s)">🏦</div>
+      <div><h3>마이데이터 전문가</h3><div class="role" style="color:var(--p1)">도메인 · 규격</div></div>
+      <div class="chips"><span>Spec 초안 작성</span><span>표준 API · 전송요구 · 동의</span><span>규격 적합성 확인</span></div>
+      <div class="owner">🧑 Owner · 마이데이터 담당</div>
     </div>
-    <div class="persona c2">
-      <div class="ic">🛠️</div><h3>개발 전문가</h3><div class="role">Spring · 마이데이터 구현</div>
-      <ul class="dots">
-        <li>Spec의 기술적 실현 가능성 검토</li>
-        <li>Task 분해, 의존 관계 정의</li>
-        <li>Spring Boot 기반 구현 (API · 배치 · 연동)</li>
-        <li>테스트 실패 · 리뷰 지적 반영</li>
-      </ul>
-      <div class="out">산출물: Task 목록, 소스코드, PR</div>
+    <div class="pc" style="border-top-color:var(--p2)">
+      <div class="ic" style="background:var(--p2s)">🛠️</div>
+      <div><h3>개발 전문가</h3><div class="role" style="color:var(--p2)">Spring · 마이데이터 구현</div></div>
+      <div class="chips"><span>기술 타당성 검토</span><span>Task 분해 · 의존성</span><span>구현 · 수정 반영</span></div>
+      <div class="owner">🧑 Owner · 개발 PL</div>
     </div>
-    <div class="persona c3">
-      <div class="ic">🧪</div><h3>테스트 전문가</h3><div class="role">검증 설계 · 실행</div>
-      <ul class="dots">
-        <li>수용기준이 테스트 가능한지 검토</li>
-        <li>수용기준 → 테스트 케이스 선작성</li>
-        <li>단위 · 통합 · 계약 테스트 작성과 실행</li>
-        <li>경계값 · 예외 · 장애 시나리오 보강</li>
-      </ul>
-      <div class="out">산출물: 테스트 코드, 테스트 시나리오, 결과 리포트</div>
+    <div class="pc" style="border-top-color:var(--p3)">
+      <div class="ic" style="background:var(--p3s)">🧪</div>
+      <div><h3>테스트 전문가</h3><div class="role" style="color:var(--p3)">검증 설계 · 실행</div></div>
+      <div class="chips"><span>수용기준 검토</span><span>테스트 선작성 (TDD)</span><span>경계 · 예외 시나리오</span></div>
+      <div class="owner">🧑 Owner · 테스트 리드</div>
     </div>
-    <div class="persona c4">
-      <div class="ic">🔍</div><h3>코드리뷰 전문가</h3><div class="role">품질 · 보안 게이트</div>
-      <ul class="dots">
-        <li>Spec 대비 구현 일치 여부 확인</li>
-        <li>아키텍처 · 컨벤션 · 레이어 규칙 점검</li>
-        <li>보안: 토큰 · 개인정보 로깅 · 암호화</li>
-        <li>승인하거나 수정 요청 (재작업 루프)</li>
-      </ul>
-      <div class="out">산출물: 리뷰 코멘트, 승인/반려 판정</div>
+    <div class="pc" style="border-top-color:var(--p4)">
+      <div class="ic" style="background:var(--p4s)">🔍</div>
+      <div><h3>코드리뷰 전문가</h3><div class="role" style="color:var(--p4)">품질 · 보안 게이트</div></div>
+      <div class="chips"><span>Spec ↔ 구현 일치</span><span>아키텍처 · 컨벤션</span><span>토큰 · 개인정보 보안</span></div>
+      <div class="owner">🧑 Owner · 아키텍트</div>
     </div>
   </div>
-  <div class="callout h" style="margin-top:20px"><span class="tag human">HUMAN</span> 페르소나는 사람을 대체하지 않는다. 각 페르소나마다 <b>사람 담당자(Owner)</b>를 지정하고, 사람 담당자가 해당 영역의 최종 판단과 게이트 승인을 맡는다</div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>04</span></div>
 </section>
 
-<!-- 5. Spec & Task 2주 계획 -->
+<!-- 5. 2주 계획 -->
 <section class="slide">
-  <header><div class="kicker">Phase 1 · 2 Weeks</div><h2>2주 동안 AI가 읽을 수 있는 Spec과 Task를 만든다</h2></header>
-  <div class="grid" style="grid-template-columns:1fr 1fr 1.05fr">
-    <div class="card">
-      <span class="pill" style="margin-bottom:10px">Week 1 · Spec 변환</span>
-      <ul class="dots">
-        <li>Spec 템플릿 · 작성 가이드 확정 (D1–2)</li>
-        <li>도메인 용어집, 표준 API 규격 레퍼런스 정리</li>
-        <li>기능목록 · 프로그램 설계 → Spec 초안 생성 <span class="who w1">마데</span></li>
-        <li>기술 타당성 검토 <span class="who w2">개발</span> · 수용기준 검토 <span class="who w3">테스트</span></li>
-        <li><span class="who wh">HUMAN</span> <b>Gate 1: Spec 리뷰 · 승인</b> (D5)</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="pill" style="margin-bottom:10px">Week 2 · Task 분해</span>
-      <ul class="dots">
-        <li>승인된 Spec → Task 분해 <span class="who w2">개발</span></li>
-        <li>Task 의존 그래프 · 실행 순서 도출</li>
-        <li>Task별 테스트 전략 · 완료 정의(DoD) 부여 <span class="who w3">테스트</span></li>
-        <li>파일럿 Task 2–3건으로 하네스 리허설</li>
-        <li><span class="who wh">HUMAN</span> <b>Gate 2: Task 리뷰 · 승인</b> (D10)</li>
-      </ul>
-    </div>
-    <div class="card" style="background:#fff">
-      <h3>Spec / Task 최소 구성</h3>
-      <table>
-        <tr><th style="width:70px">Spec</th><td class="mono" style="font-size:12px">SPEC-ID · 목적 · 액터 · 입력/출력 · 비즈니스 규칙 · 예외/오류코드 · 표준 규격 참조 · 비기능 · 수용기준(GWT)</td></tr>
-        <tr><th>Task</th><td class="mono" style="font-size:12px">TASK-ID · SPEC-ID 참조 · 범위(파일/모듈) · 선행 Task · 완료 정의 · 테스트 항목 · 예상 규모(1 Task ≈ 1 PR)</td></tr>
-      </table>
-      <p class="sub" style="font-size:13px;margin-top:10px">모든 Task는 Spec ID를 하나 이상 참조한다. 참조 없는 Task는 만들지 않는다</p>
-    </div>
+  <header style="margin-bottom:18px"><div class="kicker">Phase 1 · 2 Weeks</div><h2>2주 동안 Spec과 Task를 만들고, 두 번 승인받는다</h2></header>
+  <div class="gantt">
+    <div class="gl"><div></div><div></div><div></div><div></div><div></div><div class="g"></div><div></div><div></div><div></div><div></div><div class="g"></div></div>
+    <div class="lbl"></div>
+    <div class="wk" style="grid-column:2/7">WEEK 1 · Spec 변환</div>
+    <div class="wk" style="grid-column:7/12">WEEK 2 · Task 분해</div>
+    <div class="lbl"></div>
+    <div class="hd">D1</div><div class="hd">D2</div><div class="hd">D3</div><div class="hd">D4</div><div class="hd">D5</div><div class="hd">D6</div><div class="hd">D7</div><div class="hd">D8</div><div class="hd">D9</div><div class="hd">D10</div>
+
+    <div class="lbl">템플릿 · 가이드 확정</div><div class="b" style="grid-column:2/4;background:#5b6678">공통</div>
+    <div class="lbl">용어집 · 표준 규격 정리</div><div class="b" style="grid-column:2/5;background:var(--p1)">마데</div>
+    <div class="lbl">Spec 초안 생성</div><div class="b" style="grid-column:3/6;background:var(--p1)">마데</div>
+    <div class="lbl">기술 · 수용기준 검토</div><div class="b" style="grid-column:4/7;background:linear-gradient(90deg,var(--p2) 50%,var(--p3) 50%)">개발 · 테스트</div>
+    <div class="lbl" style="color:var(--human)">Gate 1 · Spec 승인</div><div class="ms" style="grid-column:6/7"><i></i></div>
+    <div class="lbl">Task 분해</div><div class="b" style="grid-column:7/10;background:var(--p2)">개발</div>
+    <div class="lbl">의존 그래프 · 순서</div><div class="b" style="grid-column:8/10;background:var(--p2)">개발</div>
+    <div class="lbl">테스트 전략 · DoD</div><div class="b" style="grid-column:8/11;background:var(--p3)">테스트</div>
+    <div class="lbl">파일럿 하네스 리허설</div><div class="b" style="grid-column:9/12;background:#5b6678">공통</div>
+    <div class="lbl" style="color:var(--human)">Gate 2 · Task 승인</div><div class="ms" style="grid-column:11/12"><i></i></div>
   </div>
-  <div class="callout" style="margin-top:20px"><b>Exit 기준</b> — 우선순위 기능 Spec 100% 승인 · Task 의존 그래프에 순환 없음 · 파일럿 Task가 하네스 위에서 끝까지 돌아감</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px">
+    <div class="legend"><span><i style="background:var(--p1)"></i>마이데이터</span><span><i style="background:var(--p2)"></i>개발</span><span><i style="background:var(--p3)"></i>테스트</span><span><i style="background:#5b6678"></i>공통</span><span><i style="background:var(--human);transform:rotate(45deg)"></i>사람 승인</span></div>
+    <div style="font-size:14px"><b>Exit</b> <span class="sub">— Spec 100% 승인 · 의존 순환 0 · 파일럿 Task 완주</span></div>
+  </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>05</span></div>
 </section>
 
@@ -310,68 +388,64 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 <section class="slide">
   <header style="margin-bottom:18px"><div class="kicker">Loop Design · Draft</div><h2>루프 구성 초안: Spec 루프 → Dev 루프 → Sync 루프</h2></header>
   <div class="grid" style="grid-template-columns:1fr 1.45fr 0.85fr;gap:14px;flex:1">
-    <!-- Spec loop -->
     <div class="loopbox">
       <div class="lt" style="color:var(--p1)">① SPEC LOOP · 2주</div>
       <div class="vflow">
-        <div class="node"><span class="who w1">마데</span> 설계 산출물 → Spec 초안</div>
+        <div class="node"><span class="who w1">마데</span> Spec 초안</div>
         <div class="down">↓</div>
-        <div class="node"><span class="who w2">개발</span> 기술 타당성 · 모호성 지적</div>
+        <div class="node"><span class="who w2">개발</span> 기술 타당성</div>
         <div class="down">↓</div>
-        <div class="node"><span class="who w3">테스트</span> 수용기준 테스트 가능성 검토</div>
+        <div class="node"><span class="who w3">테스트</span> 수용기준 검토</div>
         <div class="down">↓</div>
         <div class="node h"><span class="who wh">HUMAN</span> <b>Gate 1 · Spec 승인</b></div>
         <div class="down">↓</div>
-        <div class="node"><span class="who w2">개발</span> Task 분해 · 의존성</div>
+        <div class="node"><span class="who w2">개발</span> Task 분해</div>
         <div class="down">↓</div>
         <div class="node h"><span class="who wh">HUMAN</span> <b>Gate 2 · Task 승인</b></div>
       </div>
-      <div class="back" style="margin-top:8px">↺ 반려 시 지적 사항을 반영해 초안 단계로</div>
+      <div class="back" style="margin-top:8px">↺ 반려 시 초안으로</div>
     </div>
-    <!-- Dev loop -->
     <div class="loopbox" style="background:#f6f8ff">
-      <div class="lt" style="color:var(--p2)">② DEV LOOP · Task 단위 반복</div>
+      <div class="lt" style="color:var(--p2)">② DEV LOOP · Task마다</div>
       <div class="vflow">
-        <div class="row"><div class="node auto">Task Queue에서 선행조건이 충족된 Task 선택</div></div>
+        <div class="row"><div class="node auto">Task Queue · 선행 완료된 것부터</div></div>
         <div class="down">↓</div>
         <div class="row">
-          <div class="node"><span class="who w3">테스트</span> 수용기준 → 테스트 선작성 (Red)</div>
+          <div class="node"><span class="who w3">테스트</span> 테스트 선작성</div>
           <span class="ra">→</span>
-          <div class="node"><span class="who w2">개발</span> 구현 (Green)</div>
+          <div class="node"><span class="who w2">개발</span> 구현</div>
         </div>
         <div class="down">↓</div>
-        <div class="row"><div class="node auto"><b>Harness 자동 검증</b> · 빌드 · 테스트 · 정적분석 · 계약 테스트</div></div>
-        <div class="back" style="text-align:center">↺ 실패 시 개발 전문가에게 로그 피드백 · 최대 N회 재시도</div>
+        <div class="row"><div class="node auto"><b>Harness 자동 검증</b> · 빌드 · 테스트 · 정적분석</div></div>
+        <div class="back" style="text-align:center">↺ 실패 → 로그 피드백 · 최대 N회</div>
         <div class="down">↓</div>
         <div class="row">
-          <div class="node"><span class="who w4">리뷰</span> 코드리뷰 (품질 · 보안 · Spec 일치)</div>
+          <div class="node"><span class="who w4">리뷰</span> 코드리뷰</div>
           <span class="ra">→</span>
-          <div class="node"><span class="who w1">마데</span> 규격 적합성 확인</div>
+          <div class="node"><span class="who w1">마데</span> 규격 확인</div>
         </div>
-        <div class="back" style="text-align:center">↺ 수정 요청 시 구현 단계로</div>
+        <div class="back" style="text-align:center">↺ 수정 요청 → 구현으로</div>
         <div class="down">↓</div>
-        <div class="row"><div class="node h"><span class="who wh">HUMAN</span> <b>Gate 3 · PR 머지 승인</b> (위험도 기반: 고위험 전수, 저위험 샘플링)</div></div>
+        <div class="row"><div class="node h"><span class="who wh">HUMAN</span> <b>Gate 3 · PR 머지</b></div></div>
       </div>
     </div>
-    <!-- Sync loop -->
     <div class="vflow" style="gap:14px">
       <div class="loopbox" style="background:var(--teal-soft)">
         <div class="lt" style="color:var(--teal)">③ SYNC LOOP · 머지마다</div>
         <div class="vflow">
-          <div class="node auto">코드 인덱싱 → Graph DB 반영</div>
+          <div class="node auto">Graph DB 인덱싱</div>
           <div class="down">↓</div>
-          <div class="node auto">진척률 · 의존성 재계산</div>
+          <div class="node auto">진척 · 의존성 재계산</div>
           <div class="down">↓</div>
           <div class="node auto">후행 Task 잠금 해제</div>
         </div>
       </div>
       <div class="loopbox" style="background:var(--human-soft);border-color:#ffd8bf">
         <div class="lt" style="color:var(--human)">ESCALATION</div>
-        <ul class="dots" style="font-size:13px">
-          <li style="font-size:13px">재시도 N회 초과 → 사람 담당자</li>
-          <li style="font-size:13px">Spec 결함 · 모순 발견 → ① Spec 루프로 회귀 (Gate 1 재승인)</li>
-          <li style="font-size:13px">규격 해석 이견 → 마이데이터 담당자 판단</li>
-        </ul>
+        <div class="vflow" style="font-size:13px;gap:6px">
+          <div>N회 초과 → 🧑 Owner</div>
+          <div>Spec 결함 → ① 루프 회귀</div>
+        </div>
       </div>
     </div>
   </div>
@@ -379,48 +453,93 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 </section>
 
 <!-- 7. Human gates -->
-<section class="slide">
-  <header><div class="kicker">Human in the Loop</div><h2>사람이 반드시 개입하는 지점</h2></header>
-  <table>
-    <tr><th style="width:150px">게이트</th><th style="width:200px">시점</th><th>사람이 확인하는 것</th><th style="width:210px">통과 기준</th><th style="width:150px">담당</th></tr>
-    <tr><td><span class="tag human">Gate 1</span><br><b>Spec 승인</b></td><td>Spec 루프 종료 (W1 말)</td><td>요구사항 누락 · 오해석, 마이데이터 규격 해석, 수용기준의 업무적 타당성</td><td>체크리스트 전 항목 충족, 미결 질문 0건</td><td>업무 PL · 마이데이터 담당</td></tr>
-    <tr><td><span class="tag human">Gate 2</span><br><b>Task 승인</b></td><td>Task 분해 완료 (W2 말)</td><td>Task 크기 · 경계, 의존 순서, 완료 정의, 일정 현실성</td><td>모든 Task가 Spec 참조, 의존 순환 없음</td><td>개발 PL</td></tr>
-    <tr><td><span class="tag human">Gate 3</span><br><b>PR 머지</b></td><td>Dev 루프 종료 (Task마다)</td><td>AI 리뷰 결과 확인, 고위험 영역(인증 · 토큰 · 개인정보 · 정산) 직접 리뷰</td><td>CI 통과 + AI 리뷰 승인 + 사람 승인</td><td>모듈 Owner</td></tr>
-    <tr><td><span class="tag human">Ad-hoc</span><br><b>에스컬레이션</b></td><td>재시도 초과, Spec 결함 발견</td><td>원인 판단: Spec 문제인지, 하네스 문제인지, 구현 난이도 문제인지</td><td>조치 방향 결정 및 기록</td><td>해당 영역 Owner</td></tr>
-  </table>
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:22px">
-    <div class="callout">게이트에서 나온 반려 사유는 <b>하네스 규칙과 Spec 템플릿에 다시 반영</b>한다. 같은 지적이 반복되지 않게 하기 위해서다</div>
-    <div class="callout h">Gate 3은 처음에는 <b>전수 리뷰</b>로 시작하고, AI 리뷰 품질이 확인된 저위험 영역부터 샘플링으로 전환한다</div>
+<section class="slide c">
+  <header><div class="kicker">Human in the Loop</div><h2>AI는 실행하고, 사람은 세 번 판단한다</h2></header>
+  <div class="gpipe">
+    <div class="bx">🧾 Spec 초안<small>AI 생성</small></div>
+    <div class="gt"><div class="dia"><span>G1</span></div></div>
+    <div class="bx">📋 Task 목록<small>AI 분해</small></div>
+    <div class="gt"><div class="dia"><span>G2</span></div></div>
+    <div class="bx">🔁 구현 PR<small>AI Dev 루프</small></div>
+    <div class="gt"><div class="dia"><span>G3</span></div></div>
+    <div class="bx" style="border-color:var(--teal);background:var(--teal-soft)">✅ main<small>머지 · 인덱싱</small></div>
+  </div>
+  <div class="gcards">
+    <div></div>
+    <div class="gcard"><h3>Spec 승인</h3><dl><dt>누가</dt><dd>업무 PL · 마이데이터 담당</dd><dt>확인</dt><dd>누락 · 오해석 · 규격 해석</dd><dt>통과</dt><dd>미결 질문 0건</dd></dl></div>
+    <div class="gcard"><h3>Task 승인</h3><dl><dt>누가</dt><dd>개발 PL</dd><dt>확인</dt><dd>크기 · 경계 · 의존 순서</dd><dt>통과</dt><dd>전 Task Spec 참조, 순환 0</dd></dl></div>
+    <div class="gcard"><h3>PR 머지</h3><dl><dt>누가</dt><dd>모듈 Owner</dd><dt>확인</dt><dd>고위험 영역 직접 리뷰</dd><dt>통과</dt><dd>CI + AI 리뷰 + 사람 승인</dd></dl></div>
+    <div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:26px">
+    <div class="card" style="padding:16px 18px">
+      <div class="kicker" style="color:var(--sub);margin-bottom:10px">G3 리뷰 강도</div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700">
+        <span class="chip" style="background:var(--human);color:#fff;border-color:var(--human)">전수 리뷰</span>
+        <span style="color:#b6bfcd">━━ AI 리뷰 품질 확인 ━━▶</span>
+        <span class="chip">고위험 전수 + 저위험 샘플링</span>
+      </div>
+    </div>
+    <div class="card" style="padding:16px 18px">
+      <div class="kicker" style="color:var(--sub);margin-bottom:10px">반려되면</div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700">
+        <span class="chip">반려 사유</span><span style="color:#b6bfcd">▶</span><span class="chip">템플릿 · 하네스 규칙 반영</span><span style="color:#b6bfcd">▶</span><span class="chip">재발 방지</span>
+      </div>
+    </div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>07</span></div>
 </section>
 
 <!-- 8. Harness -->
 <section class="slide">
-  <header><div class="kicker">Harness Engineering</div><h2>AI가 실수하기 어려운 작업 환경을 먼저 만든다</h2></header>
-  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px">
-    <div class="card"><h3>📚 컨텍스트</h3><ul class="dots"><li>프로젝트 규칙 파일</li><li>Spec · Task 저장소</li><li>도메인 용어집</li><li>표준 API 규격 문서</li><li>코딩 컨벤션 · 예제 코드</li></ul></div>
-    <div class="card"><h3>🧰 도구</h3><ul class="dots"><li>Gradle 빌드 · 테스트</li><li>정적분석 · 포매터</li><li>마이데이터 Mock 서버</li><li>테스트 DB · 픽스처</li><li>Graph 조회 도구</li></ul></div>
-    <div class="card"><h3>🚧 가드레일</h3><ul class="dots"><li>Task 범위 밖 파일 수정 금지</li><li>개인정보 · 시크릿 탐지</li><li>금지 API · 패턴 룰</li><li>테스트 삭제 · 스킵 금지</li><li>운영 자원 접근 차단</li></ul></div>
-    <div class="card"><h3>✅ 검증</h3><ul class="dots"><li>CI 필수 게이트</li><li>커버리지 기준</li><li>API 계약 테스트</li><li>아키텍처 규칙 테스트</li><li>Spec ↔ 테스트 매핑 확인</li></ul></div>
-    <div class="card"><h3>📈 관측</h3><ul class="dots"><li>루프 실행 로그</li><li>Task당 재시도 횟수</li><li>토큰 · 비용</li><li>반려 사유 분류</li><li>리드타임</li></ul></div>
-  </div>
-  <div class="card" style="margin-top:20px;background:#fff">
-    <h3>하네스 개선 사이클</h3>
-    <div class="flow" style="margin-top:8px">
-      <div class="step"><b style="font-size:14px">실패 · 반려 발생</b><small>루프 로그에 원인 기록</small></div><div class="arrow">›</div>
-      <div class="step"><b style="font-size:14px">원인 분류</b><small>컨텍스트 부족 / 도구 부재 / 규칙 누락 / Spec 결함</small></div><div class="arrow">›</div>
-      <div class="step"><b style="font-size:14px">하네스 반영</b><small>규칙 · 예제 · 도구 · 템플릿 보강</small></div><div class="arrow">›</div>
-      <div class="step"><b style="font-size:14px">재발률 측정</b><small>같은 유형의 실패가 줄었는지 주간 점검</small></div>
-    </div>
+  <header style="margin-bottom:12px"><div class="kicker">Harness Engineering</div><h2>AI가 실수하기 어려운 작업 환경을 먼저 만든다</h2></header>
+  <svg viewBox="0 0 1152 400" width="1152" height="400" role="img" aria-label="에이전트를 둘러싼 컨텍스트, 도구, 가드레일, 검증, 관측 구조">
+    <defs>
+      <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f99ab"/></marker>
+      <marker id="a8o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker>
+    </defs>
+    <!-- fence -->
+    <rect x="300" y="14" width="552" height="372" rx="20" fill="#fffafb" stroke="#c2255c" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="320" y="44" font-size="14" font-weight="800" fill="#c2255c">🚧 가드레일</text>
+    <text x="576" y="372" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c2255c">범위 밖 수정 금지 · 개인정보/시크릿 차단 · 테스트 삭제 금지 · 운영 접근 차단</text>
+    <!-- observe -->
+    <rect x="470" y="30" width="366" height="40" rx="10" fill="#fff" stroke="#e3e7ee"/>
+    <text x="653" y="55" text-anchor="middle" font-size="13" fill="#152033"><tspan font-weight="800">📈 관측</tspan>  로그 · 재시도 · 토큰 · 반려 사유</text>
+    <line x1="576" y1="148" x2="576" y2="72" stroke="#8f99ab" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- agent -->
+    <rect x="476" y="150" width="200" height="84" rx="16" fill="#2457ff"/>
+    <text x="576" y="186" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">🤖 AI 에이전트</text>
+    <text x="576" y="210" text-anchor="middle" font-size="12" fill="#dbe4ff">마데 · 개발 · 테스트 · 리뷰</text>
+    <!-- tools -->
+    <line x1="576" y1="236" x2="576" y2="274" stroke="#8f99ab" stroke-width="2" marker-end="url(#a8)" marker-start="url(#a8)"/>
+    <rect x="336" y="276" width="480" height="64" rx="12" fill="#fff" stroke="#e3e7ee"/>
+    <text x="356" y="302" font-size="14" font-weight="800" fill="#152033">🧰 도구</text>
+    <text x="356" y="326" font-size="13" fill="#5b6678">Gradle · 정적분석 · 마이데이터 Mock · 테스트 DB · Graph 조회</text>
+    <!-- context -->
+    <rect x="20" y="100" width="236" height="200" rx="14" fill="#f4f6fa" stroke="#e3e7ee"/>
+    <text x="40" y="132" font-size="15" font-weight="800" fill="#152033">📚 컨텍스트</text>
+    <g font-size="13" fill="#5b6678"><text x="40" y="162">· 프로젝트 규칙 파일</text><text x="40" y="186">· Spec · Task 저장소</text><text x="40" y="210">· 도메인 용어집</text><text x="40" y="234">· 표준 API 규격</text><text x="40" y="258">· 컨벤션 · 예제 코드</text></g>
+    <line x1="258" y1="192" x2="472" y2="192" stroke="#8f99ab" stroke-width="2" marker-end="url(#a8)"/>
+    <!-- verify -->
+    <rect x="896" y="100" width="236" height="200" rx="14" fill="#e9f7ec" stroke="#2f9e44"/>
+    <text x="916" y="132" font-size="15" font-weight="800" fill="#2f9e44">✅ 검증 게이트</text>
+    <g font-size="13" fill="#5b6678"><text x="916" y="162">· CI 필수 통과</text><text x="916" y="186">· 커버리지 기준</text><text x="916" y="210">· API 계약 테스트</text><text x="916" y="234">· 아키텍처 규칙</text><text x="916" y="258">· Spec ↔ 테스트 매핑</text></g>
+    <line x1="678" y1="172" x2="892" y2="172" stroke="#8f99ab" stroke-width="2" marker-end="url(#a8)"/>
+    <text x="785" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6678">결과물</text>
+    <line x1="894" y1="214" x2="680" y2="214" stroke="#e8590c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a8o)"/>
+    <text x="785" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#e8590c">실패 로그 피드백</text>
+  </svg>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px">
+    <span class="kicker" style="margin:0 6px 0 0;color:var(--sub)">개선 사이클</span>
+    <span class="chip">실패 · 반려</span><span style="color:#b6bfcd">▶</span><span class="chip">원인 분류</span><span style="color:#b6bfcd">▶</span><span class="chip">규칙 · 예제 · 도구 보강</span><span style="color:#b6bfcd">▶</span><span class="chip">재발률 주간 점검</span><span style="color:#b6bfcd">↺</span>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>08</span></div>
 </section>
 
 <!-- 9. Code Graph -->
 <section class="slide">
-  <header><div class="kicker">Code Graph</div><h2>개발되는 대로 코드를 인덱싱해 Graph DB에 쌓는다</h2></header>
-  <div class="grid" style="grid-template-columns:1.25fr 1fr;flex:1">
+  <header><div class="kicker">Code Graph</div><h2>머지될 때마다 코드를 Graph DB에 쌓는다</h2></header>
+  <div class="grid" style="grid-template-columns:1.5fr 1fr;flex:1;margin-bottom:24px">
     <div class="card" style="background:#fff;padding:12px">
       <svg viewBox="0 0 640 400" width="100%" height="100%" role="img" aria-label="Spec, Task, Code, Test 노드와 관계를 나타낸 그래프 모델">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b2"/></marker></defs>
@@ -456,141 +575,109 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
           <rect x="246" y="292" width="104" height="44" rx="10" fill="#e2f5f2" stroke="#0f9d8a"/><text x="298" y="319" fill="#0f9d8a">Table</text>
           <rect x="28" y="292" width="112" height="44" rx="10" fill="#e9f7ec" stroke="#2f9e44"/><text x="84" y="319" fill="#2f9e44">Test Case</text>
         </g>
-        <text x="320" y="384" text-anchor="middle" font-size="12" fill="#9aa3b2">그래프 모델 초안: Spec → Task → Code → Test를 한 그래프에서 추적</text>
       </svg>
     </div>
-    <div class="vflow" style="gap:14px">
-      <div class="card">
-        <h3>수집 방식</h3>
-        <ul class="dots">
-          <li>PR 머지 시 Sync 루프가 증분 인덱싱 (AST 파싱)</li>
-          <li>Spec · Task 메타데이터는 ID 기준으로 연결 (Task 간 DEPENDS_ON 포함)</li>
-          <li>커밋 · PR에 TASK-ID를 필수로 남겨 연결 고리를 보장</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>활용</h3>
-        <ul class="dots">
-          <li><b>의존성</b>: 모듈 · 클래스 간 호출, 순환 의존 탐지</li>
-          <li><b>진척률</b>: Spec별 구현 · 테스트 · 리뷰 단계 집계</li>
-          <li><b>영향도</b>: 변경 시 영향받는 API · 테스트 · Spec 조회</li>
-          <li><b>AI 컨텍스트</b>: 에이전트가 관련 코드를 그래프로 찾아 읽음</li>
-        </ul>
-      </div>
+    <div class="vflow" style="gap:12px">
+      <div class="tile"><div class="ic">🕸️</div><div><b>의존성</b><span>호출 관계 · 순환 의존 탐지</span></div></div>
+      <div class="tile"><div class="ic">📊</div><div><b>진척률</b><span>Spec별 구현 · 테스트 단계 집계</span></div></div>
+      <div class="tile"><div class="ic">🎯</div><div><b>영향도</b><span>변경 → 영향받는 API · 테스트</span></div></div>
+      <div class="tile"><div class="ic">🤖</div><div><b>AI 컨텍스트</b><span>관련 코드를 그래프로 찾아 읽음</span></div></div>
     </div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>09</span></div>
 </section>
 
 <!-- 10. 진척률 -->
-<section class="slide">
-  <header><div class="kicker">Progress Tracking</div><h2>진척률은 "Task 완료 수"가 아니라 Spec 단위로 본다</h2></header>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
-    <div class="kpi"><div class="l">Spec 승인</div><div class="v">— / —</div><div class="bar"><i style="width:0%"></i></div></div>
-    <div class="kpi"><div class="l">Task 완료 (머지)</div><div class="v">— / —</div><div class="bar"><i style="width:0%"></i></div></div>
-    <div class="kpi"><div class="l">수용기준 테스트 통과</div><div class="v">— %</div><div class="bar"><i style="width:0%"></i></div></div>
-    <div class="kpi"><div class="l">미해결 에스컬레이션</div><div class="v">—</div><div class="bar"><i style="width:0%;background:var(--human)"></i></div></div>
+<section class="slide c">
+  <header><div class="kicker">Progress Tracking</div><h2>진척률은 Task 개수가 아니라 Spec 상태로 본다</h2></header>
+  <div class="state">
+    <div class="st" style="background:#8f99ab"><b>Approved</b><small>Gate 1 승인</small></div>
+    <div class="st" style="background:#91a7ff"><b>In Dev</b><small>Task 1건 이상 진행</small></div>
+    <div class="st" style="background:var(--brand)"><b>Implemented</b><small>연결 Task 전부 머지</small></div>
+    <div class="st" style="background:var(--teal)"><b>Verified</b><small>수용기준 테스트 전부 통과</small></div>
   </div>
-  <p class="sub" style="font-size:12.5px;margin-top:6px">※ 지표 정의 예시. 값은 Graph DB 집계로 자동 산출한다</p>
-  <div class="grid" style="grid-template-columns:1.1fr 1fr;margin-top:18px">
-    <div class="card" style="background:#fff">
-      <h3>Spec 단위 상태 정의</h3>
-      <table>
-        <tr><th>상태</th><th>판정 조건 (그래프 기준)</th></tr>
-        <tr><td>Approved</td><td>Gate 1 승인 완료</td></tr>
-        <tr><td>In Dev</td><td>연결된 Task 중 1건 이상 진행</td></tr>
-        <tr><td>Implemented</td><td>연결된 Task 전부 머지</td></tr>
-        <tr><td>Verified</td><td>모든 수용기준에 통과한 Test 연결</td></tr>
-      </table>
+  <div class="card" style="background:#fff;margin-top:24px;padding:20px 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="margin:0">업무 영역별 Spec 진척 <span class="tag" style="background:var(--soft);color:var(--sub);font-weight:600">예시 화면 · 값은 Graph DB 집계</span></h3>
+      <div class="legend"><span><i style="background:var(--teal)"></i>Verified</span><span><i style="background:var(--brand)"></i>Implemented</span><span><i style="background:#91a7ff"></i>In Dev</span><span><i style="background:#c5cbd6"></i>Approved</span></div>
     </div>
-    <div class="card" style="background:#f7f9fc">
-      <h3>조회 예시 (Cypher)</h3>
-<pre class="mono" style="color:#2b3a55;white-space:pre-wrap;line-height:1.6;font-size:12px">// 테스트가 연결되지 않은 구현 Spec
-MATCH (s:Spec)-[:DERIVED_TO]->(:Task)
-      -[:IMPLEMENTED_BY]->(c:Class)
-WHERE NOT (s)-[:VERIFIED_BY]->(:Test)
-RETURN DISTINCT s.id, s.title
-
-// 이 클래스를 바꾸면 영향받는 API
-MATCH (c:Class {name:$name})<-[:CALLS*1..4]-(m)
-      <-[:EXPOSES]-(api:Endpoint)
-RETURN DISTINCT api.path</pre>
+    <div class="vflow" style="gap:18px">
+      <div class="srow"><span>인증 · 전송요구</span><div class="sbar"><span style="width:40%;background:var(--teal)"></span><span style="width:25%;background:var(--brand)"></span><span style="width:20%;background:#91a7ff"></span><span style="width:15%;background:#c5cbd6"></span></div><span class="sub">40%</span></div>
+      <div class="srow"><span>정보 수집</span><div class="sbar"><span style="width:20%;background:var(--teal)"></span><span style="width:20%;background:var(--brand)"></span><span style="width:35%;background:#91a7ff"></span><span style="width:25%;background:#c5cbd6"></span></div><span class="sub">20%</span></div>
+      <div class="srow"><span>정기 전송 배치</span><div class="sbar"><span style="width:10%;background:var(--teal)"></span><span style="width:15%;background:var(--brand)"></span><span style="width:30%;background:#91a7ff"></span><span style="width:45%;background:#c5cbd6"></span></div><span class="sub">10%</span></div>
+      <div class="srow"><span>조회 API</span><div class="sbar"><span style="width:5%;background:var(--teal)"></span><span style="width:10%;background:var(--brand)"></span><span style="width:25%;background:#91a7ff"></span><span style="width:60%;background:#c5cbd6"></span></div><span class="sub">5%</span></div>
     </div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>10</span></div>
 </section>
 
 <!-- 11. QA 대비 -->
-<section class="slide">
-  <header><div class="kicker">QA Readiness</div><h2>테스터가 들어오는 날, 바로 일할 수 있게 준비해 둔다</h2></header>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-    <div class="card">
-      <h3>🗺️ 추적 매트릭스 자동 생성</h3>
-      <p>요구사항 → Spec → Task → 코드 → 테스트 매핑을 그래프에서 바로 뽑는다. 테스터는 "무엇이 어디까지 검증됐는지"를 첫날부터 본다</p>
-    </div>
-    <div class="card">
-      <h3>📝 테스트 시나리오 초안</h3>
-      <p>수용기준(GWT)과 API 엔드포인트를 바탕으로 통합 · E2E 시나리오 초안을 AI가 만든다. 테스터는 검토하고 보강하는 데 집중한다</p>
-    </div>
-    <div class="card">
-      <h3>🎯 결함 영향 범위 조회</h3>
-      <p>결함이 난 API에서 역방향으로 클래스 · 테이블 · 관련 Spec을 찾는다. 회귀 테스트 대상도 그래프로 좁힌다</p>
-    </div>
+<section class="slide c">
+  <header><div class="kicker">QA Readiness</div><h2>테스터가 들어오는 날, 그래프 위에서 바로 시작한다</h2></header>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="tile"><div class="ic">🗺️</div><div><b>추적 매트릭스</b><span>요구사항 → Spec → 코드 → 테스트 자동 생성</span></div></div>
+    <div class="tile"><div class="ic">📝</div><div><b>시나리오 초안</b><span>수용기준 + API로 AI가 생성, 테스터는 보강</span></div></div>
+    <div class="tile"><div class="ic">🎯</div><div><b>영향 범위</b><span>결함 API에서 역추적, 회귀 대상 축소</span></div></div>
   </div>
-  <div class="card" style="margin-top:20px;background:#fff">
-    <h3>결함 처리 루프 (QA 단계)</h3>
-    <div class="flow" style="margin-top:8px">
-      <div class="step"><b style="font-size:14px">결함 등록</b><small>테스터</small></div><div class="arrow">›</div>
-      <div class="step"><b style="font-size:14px">그래프 역추적</b><small>관련 Spec · Task · 코드 식별</small></div><div class="arrow">›</div>
-      <div class="step"><b style="font-size:14px">원인 분류</b><small>Spec 결함이면 ① Spec 루프로, 구현 결함이면 ② Dev 루프로</small></div><div class="arrow">›</div>
-      <div class="step"><b style="font-size:14px">수정 · 회귀 테스트</b><small>영향 범위만 재실행</small></div><div class="arrow">›</div>
-      <div class="step" style="border:2px solid var(--human);background:var(--human-soft)"><b style="font-size:14px">재검증</b><small>테스터 확인 후 종료</small></div>
+  <div class="card" style="background:#fff;margin-top:26px;padding:22px 22px">
+    <div class="kicker" style="color:var(--sub);margin-bottom:14px">결함 처리 루프</div>
+    <div class="qf">
+      <div class="qn">🐞 결함 등록<small>테스터</small></div>
+      <div class="qa">›</div>
+      <div class="qn" style="border-color:var(--teal);background:var(--teal-soft)">🕸️ 그래프 역추적<small>API → Class → Task → Spec</small></div>
+      <div class="qa">›</div>
+      <div class="vflow" style="gap:10px">
+        <div class="qn" style="border-color:var(--p1);background:var(--p1s);padding:10px">Spec 결함<small>① Spec 루프 · G1 재승인</small></div>
+        <div class="qn" style="border-color:var(--p2);background:var(--p2s);padding:10px">구현 결함<small>② Dev 루프</small></div>
+      </div>
+      <div class="qa">›</div>
+      <div class="qn">🔁 회귀 테스트<small>영향 범위만</small></div>
+      <div class="qa">›</div>
+      <div class="qn" style="border:2px solid var(--human);background:var(--human-soft)">🧑 재검증<small>테스터 종료</small></div>
     </div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>11</span></div>
 </section>
 
 <!-- 12. 리스크 -->
-<section class="slide">
+<section class="slide c">
   <header><div class="kicker">Risks</div><h2>예상 리스크와 대응</h2></header>
-  <table>
-    <tr><th style="width:280px">리스크</th><th>영향</th><th>대응</th></tr>
-    <tr><td><b>Spec 품질 편차</b><br><span class="sub">작성자 · 기능마다 상세도가 다름</span></td><td>AI 구현 결과가 흔들리고 재작업이 늘어남</td><td>템플릿 필수 항목 강제, Gate 1 체크리스트, 파일럿으로 기준 맞추기</td></tr>
-    <tr><td><b>마이데이터 규격 오해석</b></td><td>규격 불일치로 연동 실패, 인증 · 심사 리스크</td><td>표준 규격을 하네스 컨텍스트로 제공, 마이데이터 담당자 승인 필수</td></tr>
-    <tr><td><b>AI 리뷰 과신</b></td><td>보안 · 개인정보 결함 유입</td><td>고위험 영역은 사람 전수 리뷰, 보안 정적분석 게이트 병행</td></tr>
-    <tr><td><b>루프 무한 반복 · 비용 증가</b></td><td>일정 지연, 토큰 비용 증가</td><td>재시도 상한 N회, Task당 비용 모니터링, 초과 시 에스컬레이션</td></tr>
-    <tr><td><b>Task 간 충돌</b><br><span class="sub">병렬 개발 시 같은 파일 수정</span></td><td>머지 충돌, 일관성 저하</td><td>Task 범위(파일/모듈) 명시, 의존 그래프 기반 스케줄링</td></tr>
-    <tr><td><b>그래프와 코드의 불일치</b></td><td>진척률 · 영향도 신뢰도 하락</td><td>머지마다 자동 인덱싱, TASK-ID 누락 PR은 CI에서 차단</td></tr>
-  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
+    <div class="rk"><div class="r">⚠️ Spec 품질 편차</div><div class="ar">→</div><div class="m">필수 항목 강제 · G1 체크리스트 · 파일럿</div></div>
+    <div class="rk"><div class="r">⚠️ 마이데이터 규격 오해석</div><div class="ar">→</div><div class="m">규격을 하네스 컨텍스트로 · 담당자 승인</div></div>
+    <div class="rk"><div class="r">⚠️ AI 리뷰 과신</div><div class="ar">→</div><div class="m">고위험 영역 사람 전수 · 보안 정적분석</div></div>
+    <div class="rk"><div class="r">⚠️ 무한 루프 · 비용</div><div class="ar">→</div><div class="m">재시도 상한 N · Task당 비용 모니터링</div></div>
+    <div class="rk"><div class="r">⚠️ 병렬 Task 충돌</div><div class="ar">→</div><div class="m">Task 파일 범위 명시 · 의존 기반 스케줄</div></div>
+    <div class="rk"><div class="r">⚠️ 그래프 ↔ 코드 불일치</div><div class="ar">→</div><div class="m">머지마다 인덱싱 · TASK-ID 없는 PR 차단</div></div>
+  </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>12</span></div>
 </section>
 
 <!-- 13. Next -->
-<section class="slide">
-  <header><div class="kicker">Next Steps</div><h2>다음 단계와 결정이 필요한 사항</h2></header>
-  <div class="grid" style="grid-template-columns:1fr 1fr">
-    <div class="card">
-      <h3>바로 착수</h3>
-      <ul class="dots">
-        <li>Spec · Task 템플릿 초안 작성 및 합의</li>
-        <li>도메인 용어집 · 표준 API 규격 레퍼런스 정리</li>
-        <li>페르소나별 프롬프트 · 규칙 파일 초안</li>
-        <li>파일럿 기능 선정 (대표 API 1개 + 배치 1개)</li>
-        <li>하네스 최소 구성: 빌드 · 테스트 · CI 게이트</li>
+<section class="slide c">
+  <header><div class="kicker">Next Steps</div><h2>바로 착수할 것, 먼저 정할 것</h2></header>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card" style="background:#fff">
+      <h3>▶ 바로 착수</h3>
+      <ul class="check">
+        <li><i></i>Spec · Task 템플릿 합의</li>
+        <li><i></i>용어집 · 표준 API 레퍼런스 정리</li>
+        <li><i></i>페르소나 프롬프트 · 규칙 파일</li>
+        <li><i></i>파일럿 기능 선정 (API 1 + 배치 1)</li>
+        <li><i></i>하네스 최소 구성 · CI 게이트</li>
       </ul>
     </div>
     <div class="card" style="background:var(--human-soft);border-color:#ffd8bf">
-      <h3 style="color:var(--human)">결정 필요</h3>
-      <ul class="dots">
-        <li>게이트별 사람 담당자(Owner) 지정</li>
-        <li>Dev 루프 재시도 상한 N과 에스컬레이션 경로</li>
-        <li>Gate 3 전수 → 샘플링 전환 기준</li>
-        <li>Graph DB 선정과 인덱싱 범위 (코드만 / 설정 · SQL 포함)</li>
-        <li>에이전트 실행 환경과 보안 정책 (사내망 · 데이터 반출)</li>
+      <h3 style="color:var(--human)">🧑 결정 필요</h3>
+      <ul class="check h">
+        <li><i></i>게이트별 Owner 지정</li>
+        <li><i></i>재시도 상한 N · 에스컬레이션 경로</li>
+        <li><i></i>G3 전수 → 샘플링 전환 기준</li>
+        <li><i></i>Graph DB 선정 · 인덱싱 범위</li>
+        <li><i></i>에이전트 실행 환경 · 보안 정책</li>
       </ul>
     </div>
   </div>
-  <div class="callout" style="margin-top:22px;font-size:16px"><b>요약</b> — 2주 동안 Spec과 Task를 사람이 승인하고, 이후 네 페르소나가 Task 단위 루프로 개발하며, 머지될 때마다 코드 그래프가 진척과 의존성을 보여준다. QA는 그 그래프 위에서 시작한다</div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>13</span></div>
 </section>
 
