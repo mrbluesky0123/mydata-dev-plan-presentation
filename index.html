@@ -312,6 +312,22 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 .lane .qa{flex:none;width:18px;font-size:20px}
 .reg td,.reg th{padding:7px 8px;font-size:12.5px}
 
+
+/* v16 run */
+.run{margin-top:10px}
+.run .cps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 70px 0 40px}
+.run .cp{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;position:relative}
+.run .cp::after{content:"";position:absolute;left:50%;bottom:-30px;height:28px;border-left:2px dashed #b6bfcd}
+.run .cp .ic{font-size:28px;line-height:1}
+.run .cp .stop{font-size:14px;color:#9aa3b2;margin-top:8px;text-decoration:line-through}
+.run .cp .go{font-size:18px;font-weight:800;color:var(--brand);margin-top:4px}
+.run .road{position:relative;margin-top:30px;height:66px;background:var(--brand);clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%);display:flex;align-items:center;justify-content:space-between;padding:0 70px 0 22px;color:#fff;font-weight:800;font-size:17px}
+.run .road .mid{font-size:20px;letter-spacing:.02em}
+.run .dots{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 70px 0 40px;pointer-events:none}
+.run .dots i{justify-self:center;align-self:start;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--brand)}
+.run .side{display:flex;gap:10px;margin-top:14px;align-items:stretch}
+.run .side div{border-radius:10px;padding:10px 14px;font-size:14px}
+
 @media print{
   @page{size:1280px 720px;margin:0}
   html{scroll-snap-type:none}
@@ -338,7 +354,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span>Harness Engineering</span>
     <span>Loop Engineering</span>
   </div>
-  <div class="foot"><span>초안 v1.5 · 2026.11</span><span>내부 검토용</span></div>
+  <div class="foot"><span>초안 v1.6 · 2026.11</span><span>내부 검토용</span></div>
 </section>
 
 <!-- AGENDA -->
@@ -424,47 +440,24 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 </section>
 
 <!-- MOCK -->
-<section class="slide">
-  <header style="margin-bottom:16px"><div class="kicker">Why so fast</div><h2>기다리지 않는다: 연계 · 협의는 Mock과 잠정 결정안으로</h2></header>
-  <div class="vflow" style="gap:12px">
-    <div class="lane"><div class="ll" style="color:var(--brand)">1차 개발<small>1/4 – 2/26</small></div>
-      <div class="lf">
-        <div class="qn" style="border-color:var(--human);background:var(--human-soft)">🧪 시나리오<small>잠정안 ID 명시</small></div><div class="qa">›</div>
-        <div class="qn" style="border-color:var(--brand);background:var(--brand-soft)">🔁 Dev 루프<small>외부는 Mock</small></div><div class="qa">›</div>
-        <div class="qn" style="border-color:var(--teal);background:var(--teal-soft)">✅ 1차 개발 완료<small>Mock · 잠정안 기준 통과</small></div>
-      </div></div>
-    <div class="lane"><div class="ll" style="color:#a35a00">연계 · 협의<small>병행 · 기다리지 않음</small></div>
-      <div class="lf">
-        <div class="qn" style="border-color:#f0a020;background:#fff8e6">🤝 협의 진행<small>기관 · 현업 · 연계 시스템</small></div><div class="qa">›</div>
-        <div class="qn" style="border-color:#f0a020;background:#fff8e6">📌 확정<small>목표 2/19</small></div><div class="qa" style="visibility:hidden">›</div>
-        <div class="qn" style="visibility:hidden"></div>
-      </div></div>
-    <div class="lane"><div class="ll" style="color:var(--p2)">확정 반영<small>3월 · P2 병행</small></div>
-      <div class="lf">
-        <div class="qn">📝 확정안 diff<small>잠정안과 차이만</small></div><div class="qa">›</div>
-        <div class="qn">🕸️ 그래프 영향도<small>영향 Task · 시나리오</small></div><div class="qa">›</div>
-        <div class="qn">🔁 시나리오 수정 · 재실행<small>영향분만</small></div><div class="qa">›</div>
-        <div class="qn" style="border-color:var(--p2);background:var(--p2s)">🔌 실연동 전환<small>Mock → 실제</small></div>
-      </div></div>
-  </div>
-  <div class="grid" style="grid-template-columns:0.8fr 1.2fr;gap:16px;margin-top:18px">
-    <div class="card" style="background:#fff;padding:14px 18px">
-      <div class="kicker" style="color:var(--sub);margin-bottom:8px">Mock 대상 (계약 기반)</div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px">
-        <span class="chip" style="margin:0">정보제공자 API</span><span class="chip" style="margin:0">중계기관</span><span class="chip" style="margin:0">인증 · 토큰 발급</span><span class="chip" style="margin:0">기관 간 전송</span><span class="chip" style="margin:0">내부 연계 시스템 <span class="ph">N</span></span>
-      </div>
-      <p class="sub" style="font-size:12.5px;margin-top:8px">표준 규격 기반 계약 테스트로 Mock ↔ 실제 차이를 조기에 잡는다</p>
+<section class="slide c">
+  <header><div class="kicker">Why so fast</div><h2>기다리지 않고 쭉 달린다</h2></header>
+  <div class="run">
+    <div class="cps">
+      <div class="cp"><div class="ic">🔌</div><div class="stop">연계 확정 대기</div><div class="go">Mock으로 통과</div></div>
+      <div class="cp"><div class="ic">🤝</div><div class="stop">협의 결과 대기</div><div class="go">잠정 결정안으로 통과</div></div>
+      <div class="cp"><div class="ic">🏦</div><div class="stop">외부 기관 일정 대기</div><div class="go">계약 기반 Mock으로 통과</div></div>
     </div>
-    <div class="card" style="background:#fff;padding:14px 18px">
-      <div class="kicker" style="color:var(--sub);margin-bottom:6px">잠정 결정안 레지스터</div>
-      <table class="reg">
-        <tr><th style="width:56px">ID</th><th>잠정안</th><th style="width:90px">협의 대상</th><th style="width:70px">확정 기한</th><th style="width:70px">영향 Task</th></tr>
-        <tr><td class="mono">D-01</td><td><span class="ph">협의 항목</span></td><td><span class="ph">기관</span></td><td>2/19</td><td><span class="ph">N</span>건</td></tr>
-        <tr><td class="mono">D-02</td><td><span class="ph">협의 항목</span></td><td><span class="ph">현업</span></td><td>2/19</td><td><span class="ph">N</span>건</td></tr>
-      </table>
+    <div style="position:relative">
+      <div class="road"><span>1/4 착수</span><span class="mid">멈추지 않고 쭉 ━━▶</span><span>개발 완료</span></div>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="side">
+      <div style="flex:1;background:#fff8e6;border:1.5px dashed #f0a020;color:#a35a00"><b>🤝 협의 · 연계 확정</b>은 옆에서 병행</div>
+      <div style="flex:1;background:#f0a020;color:#fff"><b>확정되면 차이만 반영</b> · 실연동 전환 (3월)</div>
     </div>
   </div>
-  <div class="callout" style="margin-top:14px;font-size:14px"><b>1차 개발 완료</b> = Mock · 잠정 결정안 기준 시나리오 100% 통과 · 확정 반영과 실연동 전환은 3월 (P2 병행)</div>
+  <p class="sub" style="font-size:13.5px;margin-top:18px">잠정 결정안은 레지스터로 관리 (ID · 협의 대상 · 확정 기한 · 영향 Task) · 개발 완료 = Mock · 잠정안 기준 시나리오 통과</p>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>05</span></div>
 </section>
 
