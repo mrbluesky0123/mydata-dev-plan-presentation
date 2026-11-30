@@ -328,7 +328,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span>Harness Engineering</span>
     <span>Loop Engineering</span>
   </div>
-  <div class="foot"><span>초안 v0.8 · 2026.11</span><span>내부 검토용</span></div>
+  <div class="foot"><span>초안 v0.9 · 2026.11</span><span>내부 검토용</span></div>
 </section>
 
 <!-- AGENDA -->
@@ -388,7 +388,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div>
       <div class="bignum">−35%</div>
       <div style="font-size:20px;font-weight:800;margin-top:10px">1차 범위 23.1주 → 15주</div>
-      <div class="sub" style="font-size:14px;margin-top:4px">전체 33주 → 21주 (−36%) · 기준선 = 기존 일정 (AI 페어 전제)</div>
+      <div class="sub" style="font-size:14px;margin-top:4px">전체 33주 → 21주 (−36%) · 기준선 = 기존 일정 (코드 검수 방식)</div>
     </div>
     <div class="tl" style="--lw:70px">
       <div class="tl-axis"><span style="left:0.000%">12월</span><span style="left:7.562%">1월</span><span style="left:20.588%">2월</span><span style="left:32.353%">3월</span><span style="left:45.382%">4월</span><span style="left:57.971%">5월</span><span style="left:71.000%">6월</span><span style="left:83.618%">7월</span><span style="left:96.647%">8월</span></div><div class="tl-grid"><i style="left:7.562%"></i><i style="left:20.588%"></i><i style="left:32.353%"></i><i style="left:45.382%"></i><i style="left:57.971%"></i><i style="left:71.000%"></i><i style="left:83.618%"></i><i style="left:96.647%"></i></div>
@@ -414,22 +414,22 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- WHY 30 -->
 <section class="slide">
-  <header style="margin-bottom:16px"><div class="kicker">Where the 35% comes from</div><h2>단축의 원천: 루프 Task의 사람 시간 65% 절감</h2></header>
+  <header style="margin-bottom:16px"><div class="kicker">Where the 35% comes from</div><h2>단축의 원천: 코드 검수를 시나리오 판정으로 바꾼다 (−65%)</h2></header>
   <div class="vflow" style="gap:10px">
-    <div class="mrow"><div class="lb"><b>페어 모드</b><small>사람 시간 100</small></div><div class="mbar"><span style="width:20.00%;background:var(--p1)">질의·방향 20</span><span style="width:25.00%;background:var(--teal)">중간 확인 25</span><span style="width:30.00%;background:var(--p4)">코드 리뷰 30</span><span style="width:25.00%;background:var(--human)">재작업 25</span></div></div>
-    <div class="mrow"><div class="lb"><b style="color:var(--brand)">루프 모드</b><small>사람 시간 35</small></div><div style="display:flex;align-items:center;gap:12px"><div style="width:35%"><div class="mbar"><span style="width:42.86%;background:var(--p1)">시나리오 15</span><span style="width:28.57%;background:var(--p4)">판정 10</span><span style="width:28.57%;background:var(--human)">재작업 10</span></div></div><span style="font-size:13px;font-weight:700;color:var(--teal)">◀ −65%</span></div></div>
+    <div class="mrow"><div class="lb"><b>기존 · 코드 검수</b><small>사람 시간 100</small></div><div class="mbar"><span style="width:20.00%;background:var(--p1)">요구 확인 20</span><span style="width:25.00%;background:var(--teal)">중간 검수 25</span><span style="width:30.00%;background:var(--p4)">코드 검수 · 리스크 검토 30</span><span style="width:25.00%;background:var(--human)">재작업 25</span></div></div>
+    <div class="mrow"><div class="lb"><b style="color:var(--brand)">시나리오 루프</b><small>사람 시간 35</small></div><div style="display:flex;align-items:center;gap:12px"><div style="width:35%"><div class="mbar"><span style="width:42.86%;background:var(--p1)">시나리오 15</span><span style="width:28.57%;background:var(--p4)">판정 10</span><span style="width:28.57%;background:var(--human)">재작업 10</span></div></div><span style="font-size:13px;font-weight:700;color:var(--teal)">◀ −65%</span></div></div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px">
-    <div class="oc" style="border-color:#d6cbff"><div class="t" style="color:var(--p1)">옮김</div><b>질의 20 → 시나리오 15</b><span>업무 판단을 개발자가 앞에서 시나리오로</span></div>
-    <div class="oc" style="border-color:#b9e6de"><div class="t" style="color:var(--teal)">없앰</div><b>중간 확인 25 → 0</b><span>검사기 · 공통 완료조건이 대신</span></div>
+    <div class="oc" style="border-color:#d6cbff"><div class="t" style="color:var(--p1)">옮김</div><b>요구 확인 20 → 시나리오 15</b><span>업무 판단을 개발자가 앞에서 시나리오로</span></div>
+    <div class="oc" style="border-color:#b9e6de"><div class="t" style="color:var(--teal)">없앰</div><b>중간 검수 25 → 0</b><span>검사기 · 공통 완료조건이 대신</span></div>
     <div class="oc" style="border-color:#ffd2b5"><div class="t" style="color:var(--human)">막음</div><b>재작업 25 → 10</b><span>시나리오가 먼저 있으니 오해석 ↓</span></div>
-    <div class="oc" style="border-color:#f6c3d6"><div class="t" style="color:var(--p4)">대체</div><b>코드 리뷰 30 → 판정 10</b><span>결과로 판정 · 고위험만 코드 리뷰</span></div>
+    <div class="oc" style="border-color:#f6c3d6"><div class="t" style="color:var(--p4)">대체</div><b>코드 검수 30 → 판정 10</b><span>검수 기준을 시나리오에 · 고위험만 코드 검수</span></div>
   </div>
   <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px">
     <div class="card" style="background:#fff;padding:14px 18px">
       <div class="kicker" style="color:var(--sub);margin-bottom:8px">1차 범위 일정 산정 (하이브리드)</div>
       <div class="calc" style="font-size:14px">
-        <span class="chip">루프 <span class="ph">80%</span> × 65%</span><span class="op">+</span><span class="chip">페어 <span class="ph">20%</span> × 15%</span><span class="op">≈</span><span class="chip"><b>−55%</b></span>
+        <span class="chip">루프 <span class="ph">80%</span> × 65%</span><span class="op">+</span><span class="chip">검수 <span class="ph">20%</span> × 15%</span><span class="op">≈</span><span class="chip"><b>−55%</b></span>
       </div>
       <div class="calc" style="font-size:14px;margin-top:8px">
         <span class="chip">23.1주 × 0.45 = <b>10.4주</b></span><span class="op">+</span><span class="chip">고정비 <b>3주</b></span><span class="op">+</span><span class="chip">버퍼 <b>1.6주</b></span><span class="op">=</span><span class="chip" style="background:var(--brand);color:#fff;border-color:var(--brand)"><b>15주 · 3/26</b></span>
@@ -441,7 +441,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <p class="sub" style="font-size:12px;margin-top:8px">손익분기: <b style="color:var(--ink)">13%</b>만 줄어도 고정비 3주 회수</p>
     </div>
   </div>
-  <p style="font-size:12.5px;margin-top:10px"><b>루프</b> = 시나리오 기반 자율 실행 · 사람은 결과 판정 &nbsp;|&nbsp; <b>페어</b> = 사람과 AI의 실시간 협업 <span class="sub">(상세는 03 실행계획)</span></p>
+  <p style="font-size:12.5px;margin-top:10px"><b>코드 검수</b> = 사람이 코드를 하나하나 검수하고 리스크를 검토 &nbsp;|&nbsp; <b>시나리오 루프</b> = 같은 기준을 테스트 시나리오에 담아 결과로 판정 <span class="sub">(상세는 03 실행계획)</span></p>
   <p class="sub" style="font-size:12px;margin-top:4px">※ 비율은 가정 · 시나리오 작성(개발자)은 루프 사람 시간에 포함 · 고위험 코드 리뷰 비중 ~20% 가정 · 모드 비중은 P0 분류, 절감률은 P1 A/B 실측으로 확정</p>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>05</span></div>
 </section>
@@ -460,7 +460,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <header><div class="kicker">Master Schedule</div><h2>마스터 일정: 1차 범위 3/26, 전체 개발 5/7</h2></header>
   <div class="tl" style="--lw:130px">
     <div class="tl-axis"><span style="left:0.000%">12월</span><span style="left:7.562%">1월</span><span style="left:20.588%">2월</span><span style="left:32.353%">3월</span><span style="left:45.382%">4월</span><span style="left:57.971%">5월</span><span style="left:71.000%">6월</span><span style="left:83.618%">7월</span><span style="left:96.647%">8월</span></div><div class="tl-grid"><i style="left:7.562%"></i><i style="left:20.588%"></i><i style="left:32.353%"></i><i style="left:45.382%"></i><i style="left:57.971%"></i><i style="left:71.000%"></i><i style="left:83.618%"></i><i style="left:96.647%"></i></div>
-    <div class="tl-row" style="margin-top:12px"><div class="lb">기존 계획<small>페어 · QA 제외</small></div><div class="tl-track"><div class="tl-bar base" style="left:0.000%;width:67.941%;">1차 범위 · 23.1주</div><div class="tl-bar base" style="left:67.941%;width:29.118%;background:#c5cbd6;color:#5b6678">추가 요구 예비</div></div></div>
+    <div class="tl-row" style="margin-top:12px"><div class="lb">기존 계획<small>코드 검수 · QA 제외</small></div><div class="tl-track"><div class="tl-bar base" style="left:0.000%;width:67.941%;">1차 범위 · 23.1주</div><div class="tl-bar base" style="left:67.941%;width:29.118%;background:#c5cbd6;color:#5b6678">추가 요구 예비</div></div></div>
     <div class="tl-row"><div class="lb" style="color:var(--brand)">AI-Driven</div><div class="tl-track">
       <div class="tl-hol" style="left:4.618%;width:2.941%">연말</div>
       <div class="tl-hol" style="left:22.353%;width:1.765%">설</div>
@@ -485,7 +485,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <header style="margin-bottom:20px"><div class="kicker">Phase Plan</div><h2>단계별 계획: 범위 · 활동 · 종료 기준</h2></header>
   <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px;height:440px">
     <div class="ph-card"><div class="hd" style="background:var(--p1)"><b>P0 · 시나리오 & Task</b><small>12/14 – 12/24 · 2주</small></div><div class="bd"><div class="sc">공통 완료조건 · 1차 웨이브 시나리오</div><ul><li>공통 완료조건 (비기능) 정의</li><li>시나리오 작성 (개발자) → G1</li><li>Task 순서 · 모드 분류</li><li>크리티컬 패스 측정</li></ul><div class="ex">Exit · M0 · 1차 시나리오 승인</div></div></div>
-    <div class="ph-card"><div class="hd" style="background:#5b6678"><b>P1 · 파일럿 · A/B</b><small>12/28 – 1/22 · 4주</small></div><div class="bd"><div class="sc">기능 <span class="ph">N</span>본 (1차의 ~10%)</div><ul><li>하네스 확장 · 숨김 시나리오</li><li>페어 vs 루프 A/B 실측</li><li>결과 판정 방식 검증</li></ul><div class="ex">Exit · M1 · Go / No-Go</div></div></div>
+    <div class="ph-card"><div class="hd" style="background:#5b6678"><b>P1 · 파일럿 · A/B</b><small>12/28 – 1/22 · 4주</small></div><div class="bd"><div class="sc">기능 <span class="ph">N</span>본 (1차의 ~10%)</div><ul><li>하네스 확장 · 숨김 시나리오</li><li>코드 검수 vs 시나리오 판정 A/B</li><li>결과 판정 방식 검증</li></ul><div class="ex">Exit · M1 · Go / No-Go</div></div></div>
     <div class="ph-card"><div class="hd" style="background:var(--brand)"><b>P2 · 1차 범위</b><small>1/25 – 3/26 · 9주</small></div><div class="bd"><div class="sc">기능 <span class="ph">N</span>본 (1차 나머지)<br><span class="sub" style="font-weight:500">마지막 1.6주 = 버퍼</span></div><ul><li>Dev 루프 <span class="ph">N</span>트랙 병렬</li><li>시나리오 롤링 작성 (1–2주 앞서)</li><li>G2 결과 판정 · 고위험 코드 리뷰</li></ul><div class="ex">Exit · M3 · 1차 시나리오 100% 통과</div></div></div>
     <div class="ph-card"><div class="hd" style="background:var(--p2)"><b>P3 · 추가 요구</b><small>3/29 – 4/30 · 5주</small></div><div class="bd"><div class="sc">3/12까지 승인된 추가 요구</div><ul><li>그래프 영향도 → 변경 Task</li><li>기존 시나리오 회귀 실행</li><li>추적 매트릭스 자동화</li></ul><div class="ex">Exit · 추가 요구 시나리오 100% 통과</div></div></div>
     <div class="ph-card"><div class="hd" style="background:var(--teal)"><b>P4 · 안정화</b><small>5/3 – 5/7 · 1주</small></div><div class="bd"><div class="sc">잔여 · 결함</div><ul><li>잔여 · 결함 정리</li><li>시나리오 → QA 세트 인계</li><li>통합테스트 환경 인계</li></ul><div class="ex">Exit · M4 · 전체 개발 완료</div></div></div>
@@ -533,26 +533,26 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- HYBRID -->
 <section class="slide">
-  <header style="margin-bottom:18px"><div class="kicker">Hybrid</div><h2>페어 하네스 v1 위에 루프 v2를 얹는다</h2></header>
+  <header style="margin-bottom:18px"><div class="kicker">Hybrid</div><h2>코드 검수 하네스 위에 시나리오 루프를 얹는다</h2></header>
   <div class="grid" style="grid-template-columns:0.85fr 1.25fr;gap:26px;height:480px">
     <div class="vflow" style="gap:10px">
       <div class="kicker" style="color:var(--sub);margin:0">구조</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div class="lay" style="border-radius:12px;padding:14px;background:var(--human-soft);border:1.5px solid #ffd2b5;font-size:13px"><b style="display:block;font-size:15px;color:var(--human)">🧑 페어 모드</b>사람이 실시간 판단</div>
+        <div class="lay" style="border-radius:12px;padding:14px;background:var(--human-soft);border:1.5px solid #ffd2b5;font-size:13px"><b style="display:block;font-size:15px;color:var(--human)">🔍 검수 모드</b>사람이 코드 · 리스크 직접 검수</div>
         <div class="lay" style="border-radius:12px;padding:14px;background:var(--brand-soft);border:1.5px solid #c5d3ff;font-size:13px"><b style="display:block;font-size:15px;color:var(--brand)">🔁 루프 모드</b>사람은 결과 판정</div>
       </div>
       <div class="stack">
         <div class="lay" style="background:var(--p1s);border:1.5px dashed var(--p1)"><b style="color:var(--p1)">v2 · 확장</b>시나리오 · 공통 완료조건 · 검사기 · 루프 운영 · Code Graph</div>
-        <div class="lay" style="background:var(--teal-soft);border:2px solid var(--teal)"><b style="color:var(--teal)">v1 · 팀이 만든 페어 하네스 (기반)</b>마이데이터 가이드라인 · Spring/DDD 방법론 · 아키텍처 경계 체크 · 테스트 게이트</div>
+        <div class="lay" style="background:var(--teal-soft);border:2px solid var(--teal)"><b style="color:var(--teal)">v1 · 팀이 만든 검수 하네스 (기반)</b>마이데이터 가이드라인 · Spring/DDD 방법론 · 아키텍처 경계 체크 · 테스트 게이트</div>
       </div>
-      <p class="sub" style="font-size:13px;margin-top:4px">v1이 없으면 v2도 없다 · 두 모드 모두 같은 하네스를 쓴다</p>
+      <div class="callout h" style="font-size:13.5px;margin-top:6px"><b>기존</b> 코드를 하나하나 검수하고 리스크를 검토해 품질을 지켰다<br><b>지금</b> 같은 기준을 테스트 시나리오에 담아 <b>결과로 판정</b>한다</div>
     </div>
     <div class="mx">
       <div class="ya">위험도<br>높음</div>
-      <div class="q" style="border-color:#ffd2b5;background:var(--human-soft)"><div class="m" style="color:var(--human)">🧑 페어</div><div class="e">아키텍처 결정 · 장애 분석 · 외부 연동 · 레거시</div><div class="n">Task <span class="ph">N</span>개</div></div>
+      <div class="q" style="border-color:#ffd2b5;background:var(--human-soft)"><div class="m" style="color:var(--human)">🔍 코드 검수</div><div class="e">아키텍처 결정 · 장애 분석 · 외부 연동 · 레거시</div><div class="n">Task <span class="ph">N</span>개</div></div>
       <div class="q" style="border-color:#c5d3ff;background:#f6f8ff"><div class="m" style="color:var(--brand)">🔁 루프 + 고위험 코드 리뷰</div><div class="e">인증 · 토큰 · 암호화 · 전송요구</div><div class="n">Task <span class="ph">N</span>개</div></div>
       <div class="ya">위험도<br>낮음</div>
-      <div class="q" style="border-color:#d6cbff;background:var(--p1s)"><div class="m" style="color:var(--p1)">🧑 → 🔁 페어로 탐색 후 시나리오화</div><div class="e">요구가 모호한 신규 기능 · 화면 흐름</div><div class="n">Task <span class="ph">N</span>개</div></div>
+      <div class="q" style="border-color:#d6cbff;background:var(--p1s)"><div class="m" style="color:var(--p1)">🔍 → 🔁 검수로 탐색 후 시나리오화</div><div class="e">요구가 모호한 신규 기능 · 화면 흐름</div><div class="n">Task <span class="ph">N</span>개</div></div>
       <div class="q" style="border-color:var(--brand);background:var(--brand-soft);border-width:2px"><div class="m" style="color:var(--brand)">🔁 루프</div><div class="e">정보 API · 조회 · 배치 · 반복 패턴</div><div class="n">Task <span class="ph">N</span>개</div></div>
       <div></div><div class="xa">시나리오 작성 어려움 ←</div><div class="xa">→ 시나리오 작성 가능</div>
     </div>
@@ -827,7 +827,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="hc nw"><b>관측</b><small>Task당 사람 시간 · 반려 사유 로그</small></div>
     </div>
   </div>
-  <div class="callout" style="margin-top:22px">가이드는 그대로 <b>컨텍스트</b>로 쓰고, 사람이 빠지는 루프 구간을 위해 <b>같은 규칙을 검사기로도</b> 만든다 · 확장분은 페어 모드에서도 공유 (P1에서 구축)</div>
+  <div class="callout" style="margin-top:22px">가이드는 그대로 <b>컨텍스트</b>로 쓰고, 사람이 빠지는 루프 구간을 위해 <b>같은 규칙을 검사기로도</b> 만든다 · 확장분은 검수 모드에서도 공유 (P1에서 구축)</div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>17</span></div>
 </section>
 
@@ -922,7 +922,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div>
       <table class="kt">
         <tr><th>지표</th><th style="width:96px">목표 (초안)</th><th style="width:96px">출처</th></tr>
-        <tr><td><b style="color:var(--ink)">루프 Task 사람 시간</b> (페어 대비)</td><td><b>≤ 35%</b></td><td>루프 로그</td></tr>
+        <tr><td><b style="color:var(--ink)">루프 Task 사람 시간</b> (코드 검수 대비)</td><td><b>≤ 35%</b></td><td>루프 로그</td></tr>
         <tr><td>루프 모드 비중 (공수)</td><td><b>≥ 80%</b></td><td>Task 분류</td></tr>
         <tr><td>시나리오 통과율 vs 목표선</td><td><b>≥ 100%</b></td><td>Graph DB</td></tr>
         <tr><td>숨김 시나리오 통과율</td><td><b>≥ 95%</b></td><td>CI</td></tr>
@@ -976,9 +976,9 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     </div>
     <div class="vflow" style="gap:10px">
       <div class="kicker" style="color:var(--human);margin:0">M1 · 1/22 판정 · P1 A/B 실측 (기준 초안)</div>
-      <div class="dec" style="border-color:var(--teal);background:var(--teal-soft)"><b style="color:var(--teal)">GO</b> · 루프 Task 사람 시간 페어 대비 <b>≥ 50%</b> 감소<p>→ P2 전면 적용 · 3/26 목표 유지</p></div>
+      <div class="dec" style="border-color:var(--teal);background:var(--teal-soft)"><b style="color:var(--teal)">GO</b> · 루프 Task 사람 시간 코드 검수 대비 <b>≥ 50%</b> 감소<p>→ P2 전면 적용 · 3/26 목표 유지</p></div>
       <div class="dec" style="border-color:#f0a020;background:#fff8e6"><b style="color:#a35a00">조건부</b> · 25 – 50% 감소<p>→ 1차 완료일 4월 중으로 재산정 · 저위험 영역 중심 루프</p></div>
-      <div class="dec" style="border-color:var(--p4);background:var(--p4s)"><b style="color:var(--p4)">NO-GO</b> · 25% 미만<p>→ 페어 중심 복귀 · 기존 일정 유지 (시나리오 · 검사기는 페어에서 재사용)</p></div>
+      <div class="dec" style="border-color:var(--p4);background:var(--p4s)"><b style="color:var(--p4)">NO-GO</b> · 25% 미만<p>→ 코드 검수 중심 복귀 · 기존 일정 유지 (시나리오 · 검사기는 검수에서 재사용)</p></div>
     </div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>22</span></div>
@@ -990,12 +990,12 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <table class="rt">
     <tr><th style="width:200px">리스크</th><th>무슨 일이 생기나</th><th style="width:400px">대응</th></tr>
     <tr><td>시나리오 누락<span class="hot">주의</span></td><td>시나리오에 없는 건 검증도 안 된다</td><td>G1 체크리스트 (정상 · 예외 · 경계 · 권한 · 오류코드) · 마데 AI 누락 탐지</td></tr>
-    <tr><td>코드 이해도 저하<span class="hot">주의</span></td><td>아무도 코드를 안 읽음 → 운영 · 장애 대응력 저하</td><td>고위험 코드 리뷰 · 무작위 코드 샘플링 · 핵심 모듈 페어</td></tr>
+    <tr><td>코드 이해도 저하<span class="hot">주의</span></td><td>아무도 코드를 안 읽음 → 운영 · 장애 대응력 저하</td><td>고위험 코드 리뷰 · 무작위 코드 샘플링 · 핵심 모듈 코드 검수</td></tr>
     <tr><td>테스트 맞춤 구현</td><td>시나리오 값 하드코딩 · 해당 케이스만 통과</td><td>작성 · 구현 에이전트 분리 · 숨김 시나리오 · 변이 테스트</td></tr>
     <tr><td>결과 판정의 사각</td><td>통과는 하지만 구조 · 중복 · 보안 문제 누적</td><td>공통 완료조건 · 구조 / 보안 검사기 · 정밀 재리뷰</td></tr>
     <tr><td>시나리오 작성 병목</td><td>개발자 4명이 쓰는 속도가 개발 속도를 제한</td><td>롤링 작성 · 시나리오 템플릿 · AI 초안 보조</td></tr>
     <tr><td>Mock 신뢰도</td><td>정보제공자 · 인증 · 중계기관 Mock과 실제가 다름</td><td>계약 테스트 · 테스트베드 · 조기 실연동 점검</td></tr>
-    <tr><td>하네스 구축 지연</td><td>P1 4주 안에 검사기 · 완료조건 미완 → 전체 지연</td><td>검사기 우선순위화 · 미완 영역은 페어 유지</td></tr>
+    <tr><td>하네스 구축 지연</td><td>P1 4주 안에 검사기 · 완료조건 미완 → 전체 지연</td><td>검사기 우선순위화 · 미완 영역은 코드 검수 유지</td></tr>
     <tr><td>보안 · 실행 환경</td><td>개인신용정보 · 사내망 제약으로 에이전트 실행 제한</td><td>실행 환경 · 데이터 반출 정책 P0에서 확정</td></tr>
   </table>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>23</span></div>
@@ -1010,7 +1010,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div class="rk"><div class="r">⚠️ 결과 판정 과신</div><div class="ar">→</div><div class="m">고위험 코드 리뷰 · 무작위 코드 샘플링</div></div>
     <div class="rk"><div class="r">⚠️ 무한 루프 · 비용</div><div class="ar">→</div><div class="m">재시도 상한 N · Task당 비용 모니터링</div></div>
     <div class="rk"><div class="r">⚠️ 병렬 Task 충돌</div><div class="ar">→</div><div class="m">Task 파일 범위 명시 · 의존 기반 스케줄</div></div>
-    <div class="rk"><div class="r">⚠️ 30% 목표 미달</div><div class="ar">→</div><div class="m">P1 A/B 실측 · M1 Go/No-Go · 페어 복귀 가능</div></div>
+    <div class="rk"><div class="r">⚠️ 30% 목표 미달</div><div class="ar">→</div><div class="m">P1 A/B 실측 · M1 Go/No-Go · 코드 검수 복귀 가능</div></div>
     <div class="rk"><div class="r">⚠️ 추가 요구 지연 유입</div><div class="ar">→</div><div class="m">3/12 마감 · 이후는 QA 기간 또는 2차</div></div>
     <div class="rk"><div class="r">⚠️ 그래프 ↔ 코드 불일치</div><div class="ar">→</div><div class="m">머지마다 인덱싱 · TASK-ID 없는 PR 차단</div></div>
   </div>
