@@ -354,13 +354,13 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span>Harness Engineering</span>
     <span>Loop Engineering</span>
   </div>
-  <div class="foot"><span>초안 v1.7 · 2026.11</span><span>내부 검토용</span></div>
+  <div class="foot"><span>초안 v1.8 · 2026.11</span><span>내부 검토용</span></div>
 </section>
 
 <!-- AGENDA -->
 <section class="slide c">
   <header><div class="kicker">Contents</div><h2>목표 → 일정 → 실행계획</h2></header>
-  <div class="agenda"><div class="ag"><div class="n">01</div><h3>목표</h3><p>무엇을, 얼마나 줄이나</p><ol><li>목표 · 개발 완료 4월 초</li><li>단축 근거 · 사람 시간 70% 절감</li><li>기다리지 않는 구조 · Mock · 잠정안</li></ol></div><div class="ag"><div class="n">02</div><h3>일정</h3><p>언제, 어떤 순서로</p><ol><li>마스터 일정 · 마일스톤</li><li>단계별 범위 · 활동 · 종료 기준</li><li>P0 · 시나리오 & Task 3주</li></ol></div><div class="ag"><div class="n">03</div><h3>실행계획</h3><p>어떻게 하고, 어떻게 관리하나</p><ol><li>현재 위치 · 지금 할 일</li><li>3대 축 · 페르소나</li><li>루프 · 사람 게이트 · 하네스</li><li>Code Graph · QA 대비</li><li>KPI · 진척 · 조기 경보</li><li>리스크 · 다음 단계</li></ol></div></div>
+  <div class="agenda"><div class="ag"><div class="n">01</div><h3>목표</h3><p>단축 목표 · 근거</p><ol><li>목표 · 개발 완료 4월 초</li><li>단축 근거 · 사람 시간 70% 절감</li><li>기다리지 않는 구조 · Mock · 잠정안</li></ol></div><div class="ag"><div class="n">02</div><h3>일정</h3><p>단계 · 마일스톤</p><ol><li>마스터 일정 · 마일스톤</li><li>단계별 범위 · 활동 · 종료 기준</li><li>P0 · 시나리오 & Task 3주</li></ol></div><div class="ag"><div class="n">03</div><h3>실행계획</h3><p>실행 체계 · 관리 방식</p><ol><li>현재 위치 · 지금 할 일</li><li>3대 축 · 페르소나</li><li>루프 · 사람 게이트 · 하네스</li><li>Code Graph · QA 대비</li><li>KPI · 진척 · 조기 경보</li><li>리스크 · 다음 단계</li></ol></div></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>01</span></div>
 </section>
 
@@ -368,7 +368,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 <section class="slide divider">
   <div class="num">01</div>
   <h1>목표</h1>
-  <div class="lead">무엇을, 얼마나 줄이나</div>
+  <div class="lead">단축 목표 · 근거</div>
   <div class="toc"><span>목표 · 개발 완료 4월 초</span><span>단축 근거 · 사람 시간 70% 절감</span><span>Mock · 잠정 결정안</span></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>02</span></div>
 </section>
@@ -393,13 +393,13 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:30px">
     <div class="card" style="background:#fff;border-left:5px solid var(--brand)">
       <div class="kicker">범위</div>
-      <div style="font-size:17px;font-weight:800">같은 범위를 <span style="color:var(--brand)">절반의 기간</span>에</div>
-      <div class="sub" style="font-size:13.5px;margin-top:4px">1차 식별 요구사항 + 추가 요구 (2/19 마감) · Task 200+</div>
+      <div style="font-size:17px;font-weight:800">1차 식별 요구사항 및 기능</div>
+      <div class="sub" style="font-size:13.5px;margin-top:4px">Task 200+ · 추가 요구 포함 (2/19 마감)</div>
     </div>
     <div class="card" style="background:#fff;border-left:5px solid var(--teal)">
       <div class="kicker" style="color:var(--teal)">방법</div>
-      <div style="font-size:17px;font-weight:800">검수는 <span style="color:var(--teal)">시나리오로</span>, 연계는 <span style="color:var(--teal)">기다리지 않고</span></div>
-      <div class="sub" style="font-size:13.5px;margin-top:4px">코드 검수 → 시나리오 판정 · 연계 · 협의는 Mock · 잠정 결정안</div>
+      <div style="font-size:17px;font-weight:800">시나리오 드리븐 개발 방식</div>
+      <div class="sub" style="font-size:13.5px;margin-top:4px">코드 검수 → 테스트 시나리오 판정</div>
     </div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>03</span></div>
@@ -407,7 +407,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- WHY 30 -->
 <section class="slide">
-  <header style="margin-bottom:16px"><div class="kicker">Where the 52% comes from</div><h2>단축의 원천: 코드 검수를 시나리오 판정으로 바꾼다 (−70%)</h2></header>
+  <header style="margin-bottom:16px"><div class="kicker">Where the 52% comes from</div><h2>단축 근거: 코드 검수 → 시나리오 판정 전환 (−70%)</h2></header>
   <div class="vflow" style="gap:10px">
     <div class="mrow"><div class="lb"><b>기존 · 코드 검수</b><small>사람 시간 100</small></div><div class="mbar"><span style="width:20.00%;background:var(--p1)">요구 확인 20</span><span style="width:25.00%;background:var(--teal)">중간 검수 25</span><span style="width:30.00%;background:var(--p4)">코드 검수 · 리스크 검토 30</span><span style="width:25.00%;background:var(--human)">재작업 25</span></div></div>
     <div class="mrow"><div class="lb"><b style="color:var(--brand)">시나리오 루프</b><small>사람 시간 30</small></div><div style="display:flex;align-items:center;gap:12px"><div style="width:30%"><div class="mbar"><span style="width:33.33%;background:var(--p1)">시나리오 10</span><span style="width:33.33%;background:var(--p4)">판정 10</span><span style="width:33.33%;background:var(--human)">재작업 10</span></div></div><span style="font-size:13px;font-weight:700;color:var(--teal)">◀ −70% · 고위험 코드 검수 포함 평균 32</span></div></div>
@@ -441,7 +441,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- MOCK -->
 <section class="slide c">
-  <header><div class="kicker">Why so fast</div><h2>기다리지 않고 쭉 달린다</h2></header>
+  <header><div class="kicker">Why so fast</div><h2>대기 없는 개발 진행</h2></header>
   <div class="run">
     <div class="cps">
       <div class="cp"><div class="ic">🔌</div><div class="stop">연계 확정 대기</div><div class="go">Mock으로 통과</div></div>
@@ -449,11 +449,11 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="cp"><div class="ic">🏦</div><div class="stop">외부 기관 일정 대기</div><div class="go">계약 기반 Mock으로 통과</div></div>
     </div>
     <div style="position:relative">
-      <div class="road"><span>1/4 착수</span><span class="mid">멈추지 않고 쭉 ━━▶</span><span>개발 완료</span></div>
+      <div class="road"><span>1/4 착수</span><span class="mid">무중단 개발 ━━▶</span><span>개발 완료</span></div>
       <div class="dots"><i></i><i></i><i></i></div>
     </div>
     <div class="side">
-      <div style="flex:1;background:#fff8e6;border:1.5px dashed #f0a020;color:#a35a00"><b>🤝 협의 · 연계 확정</b>은 옆에서 병행</div>
+      <div style="flex:1;background:#fff8e6;border:1.5px dashed #f0a020;color:#a35a00"><b>🤝 협의 · 연계 확정</b> · 병행 진행</div>
       <div style="flex:1;background:#f0a020;color:#fff"><b>확정되면 차이만 반영</b> · 실연동 전환 (3월)</div>
     </div>
   </div>
@@ -465,7 +465,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 <section class="slide divider">
   <div class="num">02</div>
   <h1>일정</h1>
-  <div class="lead">언제, 어떤 순서로</div>
+  <div class="lead">단계 · 마일스톤</div>
   <div class="toc"><span>마스터 일정 · 마일스톤</span><span>단계별 범위 · 활동 · 종료 기준</span><span>P0 · 시나리오 & Task 3주</span></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>06</span></div>
 </section>
@@ -508,7 +508,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 5. 2주 계획 -->
 <section class="slide">
-  <header style="margin-bottom:16px"><div class="kicker">P0 상세 · 12/14 – 12/31 · 13영업일</div><h2>3주 동안 공통 완료조건 · 시나리오 · 템플릿을 만든다</h2></header>
+  <header style="margin-bottom:16px"><div class="kicker">P0 상세 · 12/14 – 12/31 · 13영업일</div><h2>P0 3주: 공통 완료조건 · 시나리오 · 템플릿 작성</h2></header>
   <div class="gantt" style="grid-template-columns:210px repeat(13,1fr)">
     <div class="gl" style="grid-template-columns:210px repeat(13,1fr)"><div></div><div></div><div></div><div></div><div></div><div class="g"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="g"></div></div>
     <div class="lbl"></div>
@@ -540,13 +540,13 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 <section class="slide divider">
   <div class="num">03</div>
   <h1>실행계획</h1>
-  <div class="lead">어떻게 하고, 어떻게 관리하나</div>
+  <div class="lead">실행 체계 · 관리 방식</div>
   <div class="toc"><span>현재 위치 · 지금 할 일</span><span>3대 축 · 페르소나</span><span>루프 · 사람 게이트 · 하네스</span><span>Code Graph · QA 대비</span><span>KPI · 진척 · 조기 경보</span><span>리스크 · 다음 단계</span></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>10</span></div>
 </section>
 <!-- 2. 현재 위치 -->
 <section class="slide c">
-  <header><div class="kicker">Where we are</div><h2>설계까지 끝났다. 이제 설계를 실행 가능한 시나리오로 바꾼다</h2></header>
+  <header><div class="kicker">Where we are</div><h2>현재 위치: 설계 완료 → 실행 가능한 시나리오로 전환</h2></header>
   <div class="road">
     <div class="st d"><div class="n">01</div><b>요구사항 정의</b></div>
     <div class="st d"><div class="n">02</div><b>기능 목록</b></div>
@@ -563,7 +563,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div style="margin-top:8px">
         <span class="chip">맥락 전제</span><span class="chip">암묵지</span><span class="chip">자연어 서술</span><span class="chip">예외 누락 가능</span>
       </div>
-      <p class="sub" style="margin-top:14px;font-size:14px">LLM은 적힌 것만 안다 → 빈칸은 <b style="color:var(--ink)">지어낸다</b></p>
+      <p class="sub" style="margin-top:14px;font-size:14px">LLM: 적힌 내용만 인식 → 빈칸은 <b style="color:var(--ink)">추측 생성</b></p>
     </div>
     <div class="big-arrow">➜</div>
     <div class="doc" style="border:2px solid var(--p1);background:var(--p1s)">
@@ -581,7 +581,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 3. 3대 축 -->
 <section class="slide">
-  <header style="margin-bottom:10px"><div class="kicker">Approach</div><h2>시나리오를 넣으면, 하네스 안에서 루프가 돈다</h2></header>
+  <header style="margin-bottom:10px"><div class="kicker">Approach</div><h2>구조: 시나리오 입력 → 하네스 내 루프 → 검증된 코드</h2></header>
   <svg viewBox="0 0 1152 430" width="1152" height="430" role="img" aria-label="시나리오가 하네스 안의 루프로 들어가 검증된 코드로 나오는 구조">
     <defs>
       <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f99ab"/></marker>
@@ -633,16 +633,16 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <text x="1032" y="240" text-anchor="middle" font-size="12.5" fill="#5b6678">PR → main → Graph</text>
   </svg>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:24px;margin-top:6px">
-    <div class="ax"><span class="k" style="color:var(--p1)">SCENARIO · WHAT</span><span>완료의 정의는 <b style="color:var(--ink)">시나리오</b>가 정한다</span></div>
-    <div class="ax"><span class="k" style="color:var(--teal)">HARNESS · WHERE</span><span>AI가 <b style="color:var(--ink)">실수하기 어려운 환경</b>을 만든다</span></div>
-    <div class="ax"><span class="k" style="color:var(--brand)">LOOP · HOW</span><span><b style="color:var(--ink)">생성 → 검증 → 피드백</b>을 통과할 때까지 반복</span></div>
+    <div class="ax"><span class="k" style="color:var(--p1)">SCENARIO · WHAT</span><span>완료 기준 = <b style="color:var(--ink)">시나리오</b></span></div>
+    <div class="ax"><span class="k" style="color:var(--teal)">HARNESS · WHERE</span><span><b style="color:var(--ink)">AI 오류 방지</b> 작업 환경</span></div>
+    <div class="ax"><span class="k" style="color:var(--brand)">LOOP · HOW</span><span><b style="color:var(--ink)">생성 → 검증 → 피드백</b> 반복 · 통과 시 종료</span></div>
   </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>12</span></div>
 </section>
 
 <!-- 4. 페르소나 -->
 <section class="slide c">
-  <header><div class="kicker">Personas</div><h2>네 명의 AI 전문가, 각자 사람 Owner가 붙는다</h2></header>
+  <header><div class="kicker">Personas</div><h2>AI 페르소나 4종 · 페르소나별 사람 Owner 지정</h2></header>
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">
     <div class="pc" style="border-top-color:var(--p1)">
       <div class="ic" style="background:var(--p1s)">🏦</div>
@@ -669,7 +669,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="owner">🧑 Owner · 아키텍트</div>
     </div>
   </div>
-  <div class="callout h" style="margin-top:18px">시나리오는 <b>업무 이해도 높은 개발자(사람)</b>가 쓴다 · AI 페르소나는 점검 · 구현 · 검증을 맡는다</div>
+  <div class="callout h" style="margin-top:18px">시나리오 작성: <b>업무 이해도 높은 개발자(사람)</b> · AI 페르소나: 점검 · 구현 · 검증</div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>13</span></div>
 </section>
 
@@ -738,7 +738,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 7. Human gates -->
 <section class="slide c">
-  <header><div class="kicker">Human in the Loop</div><h2>AI는 실행하고, 사람은 두 번 판단한다</h2></header>
+  <header><div class="kicker">Human in the Loop</div><h2>AI 실행 · 사람 판단 2회 (G1 · G2)</h2></header>
   <div class="gpipe" style="grid-template-columns:1fr 70px 1fr 70px 1fr">
     <div class="bx" style="border-color:var(--human);background:var(--human-soft)">🧪 시나리오<small>개발자 작성</small></div>
     <div class="gt"><div class="dia"><span>G1</span></div></div>
@@ -774,7 +774,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 8. Harness -->
 <section class="slide">
-  <header style="margin-bottom:6px"><div class="kicker">Harness Engineering</div><h2>AI가 실수하기 어려운 작업 환경을 먼저 만든다</h2></header>
+  <header style="margin-bottom:6px"><div class="kicker">Harness Engineering</div><h2>하네스: AI 오류 방지 작업 환경 선구축</h2></header>
   <svg viewBox="0 0 1152 400" width="1152" height="400" role="img" aria-label="에이전트를 둘러싼 컨텍스트, 도구, 가드레일, 검증, 관측 구조">
     <defs>
       <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f99ab"/></marker>
@@ -822,7 +822,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 9. Code Graph -->
 <section class="slide">
-  <header><div class="kicker">Code Graph</div><h2>머지될 때마다 코드를 Graph DB에 쌓는다</h2></header>
+  <header><div class="kicker">Code Graph</div><h2>Code Graph: 머지 단위 Graph DB 적재</h2></header>
   <div class="grid" style="grid-template-columns:1.5fr 1fr;flex:1;margin-bottom:12px">
     <div class="card" style="background:#fff;padding:12px">
       <svg viewBox="0 0 640 400" width="100%" height="100%" role="img" aria-label="Scenario, Task, Code, Test 노드와 관계를 나타낸 그래프 모델">
@@ -875,7 +875,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- KPI -->
 <section class="slide">
-  <header style="margin-bottom:16px"><div class="kicker">KPI</div><h2>매주 같은 숫자로 목표 대비 위치를 본다</h2></header>
+  <header style="margin-bottom:16px"><div class="kicker">KPI</div><h2>KPI: 주간 목표 대비 위치 점검</h2></header>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px">
     <div class="card" style="background:#fff;padding:14px 16px">
       <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">누적 진척 (시나리오 통과 · 공수 가중)</h3>
@@ -901,7 +901,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 10. 진척률 -->
 <section class="slide c">
-  <header><div class="kicker">Progress Tracking</div><h2>진척률은 시나리오 통과율로, 공수 가중으로 본다</h2></header>
+  <header><div class="kicker">Progress Tracking</div><h2>진척률: 시나리오 통과율 (공수 가중)</h2></header>
   <div class="state">
     <div class="st" style="background:#8f99ab"><b>Approved</b><small>G1 시나리오 승인</small></div>
     <div class="st" style="background:#91a7ff"><b>In Dev</b><small>구현 진행 중</small></div>
@@ -925,7 +925,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- GO/NO-GO -->
 <section class="slide">
-  <header style="margin-bottom:18px"><div class="kicker">Governance</div><h2>멈추지 않고 고친다: 조기 경보와 보정</h2></header>
+  <header style="margin-bottom:18px"><div class="kicker">Governance</div><h2>운영 관리: 조기 경보 · 보정</h2></header>
   <div class="grid" style="grid-template-columns:0.8fr 1.2fr;gap:22px">
     <div class="vflow" style="gap:14px">
       <div class="card" style="background:#fff">
@@ -938,7 +938,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
           <tr><td><b>2/19</b></td><td>추가 요구 마감 · 버퍼 투입 판단</td><td class="sub">스티어링</td></tr>
         </table>
       </div>
-      <div class="callout" style="font-size:14px"><b>방식은 바꾸지 않는다.</b> 방식 안에서 고친다.</div>
+      <div class="callout" style="font-size:14px"><b>방식 유지</b> · 방식 안에서 보정</div>
     </div>
     <div class="card" style="background:#fff">
       <h3>조기 경보 → 보정 조치</h3>
@@ -957,15 +957,15 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- SDD RISK -->
 <section class="slide">
-  <header style="margin-bottom:16px"><div class="kicker">Scenario-Driven Risks</div><h2>Scenario-Driven + 루프에서 우리가 지고 가는 리스크</h2></header>
+  <header style="margin-bottom:16px"><div class="kicker">Scenario-Driven Risks</div><h2>Scenario-Driven 리스크 및 대응</h2></header>
   <table class="rt">
-    <tr><th style="width:200px">리스크</th><th>무슨 일이 생기나</th><th style="width:400px">대응</th></tr>
-    <tr><td>시나리오 누락<span class="hot">주의</span></td><td>시나리오에 없는 건 검증도 안 된다</td><td>G1 체크리스트 (정상 · 예외 · 경계 · 권한 · 오류코드) · 마데 AI 누락 탐지</td></tr>
-    <tr><td>코드 이해도 저하<span class="hot">주의</span></td><td>아무도 코드를 안 읽음 → 운영 · 장애 대응력 저하</td><td>고위험 코드 리뷰 · 무작위 코드 샘플링 · 핵심 모듈 코드 검수</td></tr>
+    <tr><th style="width:200px">리스크</th><th>현상</th><th style="width:400px">대응</th></tr>
+    <tr><td>시나리오 누락<span class="hot">주의</span></td><td>시나리오 미포함 항목 = 검증 누락</td><td>G1 체크리스트 (정상 · 예외 · 경계 · 권한 · 오류코드) · 마데 AI 누락 탐지</td></tr>
+    <tr><td>코드 이해도 저하<span class="hot">주의</span></td><td>코드 정독 부재 → 운영 · 장애 대응력 저하</td><td>고위험 코드 리뷰 · 무작위 코드 샘플링 · 핵심 모듈 코드 검수</td></tr>
     <tr><td>테스트 맞춤 구현</td><td>시나리오 값 하드코딩 · 해당 케이스만 통과</td><td>작성 · 구현 에이전트 분리 · 숨김 시나리오 · 변이 테스트</td></tr>
-    <tr><td>결과 판정의 사각</td><td>통과는 하지만 구조 · 중복 · 보안 문제 누적</td><td>공통 완료조건 · 구조 / 보안 검사기 · 정밀 재리뷰</td></tr>
-    <tr><td>시나리오 작성 병목</td><td>개발자 4명이 쓰는 속도가 개발 속도를 제한</td><td>P0 3주 선작성 · 유형별 템플릿 · AI 초안 보조</td></tr>
-    <tr><td>Mock · 잠정안 ≠ 실제<span class="hot">주의</span></td><td>연계 실제 동작 · 협의 확정안이 가정과 다름 → 재작업</td><td>잠정안 레지스터 · 확정 기한 관리 · 계약 테스트 · 확정 diff → 영향 Task만 재실행</td></tr>
+    <tr><td>결과 판정의 사각</td><td>테스트 통과 · 구조 / 중복 / 보안 문제 누적</td><td>공통 완료조건 · 구조 / 보안 검사기 · 정밀 재리뷰</td></tr>
+    <tr><td>시나리오 작성 병목</td><td>개발자 4명의 작성 속도 = 개발 속도 상한</td><td>P0 3주 선작성 · 유형별 템플릿 · AI 초안 보조</td></tr>
+    <tr><td>Mock · 잠정안 ≠ 실제<span class="hot">주의</span></td><td>연계 실제 동작 · 협의 확정안 ≠ 가정 → 재작업</td><td>잠정안 레지스터 · 확정 기한 관리 · 계약 테스트 · 확정 diff → 영향 Task만 재실행</td></tr>
     <tr><td>하네스 미완 상태 착수</td><td>파일럿 없이 착수 → 초반 검사기 · 완료조건 공백</td><td>P0에서 공통 완료조건 우선 · 공백 영역은 고위험 코드 검수로 보완</td></tr>
     <tr><td>보안 · 실행 환경</td><td>개인신용정보 · 사내망 제약으로 에이전트 실행 제한</td><td>실행 환경 · 데이터 반출 정책 P0에서 확정</td></tr>
   </table>
@@ -975,7 +975,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 
 <!-- 13. Next -->
 <section class="slide c">
-  <header><div class="kicker">Next Steps</div><h2>바로 착수할 것, 먼저 정할 것</h2></header>
+  <header><div class="kicker">Next Steps</div><h2>다음 단계: 착수 항목 · 결정 사항</h2></header>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
     <div class="card" style="background:#fff">
       <h3>▶ 바로 착수</h3>
