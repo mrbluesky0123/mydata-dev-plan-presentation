@@ -338,13 +338,13 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span>Harness Engineering</span>
     <span>Loop Engineering</span>
   </div>
-  <div class="foot"><span>초안 v1.2 · 2026.11</span><span>내부 검토용</span></div>
+  <div class="foot"><span>초안 v1.3 · 2026.11</span><span>내부 검토용</span></div>
 </section>
 
 <!-- AGENDA -->
 <section class="slide c">
   <header><div class="kicker">Contents</div><h2>목표 → 일정 → 실행계획</h2></header>
-  <div class="agenda"><div class="ag"><div class="n">01</div><h3>목표</h3><p>무엇을, 얼마나 줄이나</p><ol><li>현재 위치</li><li>목표 · 2월 말 1차 완료</li><li>단축 근거 · 사람 시간 70% 절감</li><li>기다리지 않는 구조 · Mock · 잠정안</li></ol></div><div class="ag"><div class="n">02</div><h3>일정</h3><p>언제, 어떤 순서로</p><ol><li>마스터 일정 · 마일스톤</li><li>단계별 범위 · 활동 · 종료 기준</li><li>P0 · 시나리오 & Task 3주</li></ol></div><div class="ag"><div class="n">03</div><h3>실행계획</h3><p>어떻게 하고, 어떻게 관리하나</p><ol><li>하이브리드 · 3대 축 · 페르소나</li><li>루프 · 사람 게이트 · 하네스</li><li>Code Graph · QA 대비</li><li>KPI · 진척 · 조기 경보</li><li>리스크 · 다음 단계</li></ol></div></div>
+  <div class="agenda"><div class="ag"><div class="n">01</div><h3>목표</h3><p>무엇을, 얼마나 줄이나</p><ol><li>현재 위치</li><li>목표 · 2월 말 1차 완료</li><li>단축 근거 · 사람 시간 70% 절감</li><li>기다리지 않는 구조 · Mock · 잠정안</li></ol></div><div class="ag"><div class="n">02</div><h3>일정</h3><p>언제, 어떤 순서로</p><ol><li>마스터 일정 · 마일스톤</li><li>단계별 범위 · 활동 · 종료 기준</li><li>P0 · 시나리오 & Task 3주</li></ol></div><div class="ag"><div class="n">03</div><h3>실행계획</h3><p>어떻게 하고, 어떻게 관리하나</p><ol><li>3대 축 · 페르소나</li><li>루프 · 사람 게이트 · 하네스</li><li>Code Graph · QA 대비</li><li>KPI · 진척 · 조기 경보</li><li>리스크 · 다음 단계</li></ol></div></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>01</span></div>
 </section>
 
@@ -582,38 +582,10 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <div class="num">03</div>
   <h1>실행계획</h1>
   <div class="lead">어떻게 하고, 어떻게 관리하나</div>
-  <div class="toc"><span>하이브리드 · 3대 축 · 페르소나</span><span>루프 · 사람 게이트 · 하네스</span><span>Code Graph · QA 대비</span><span>KPI · 진척 · 조기 경보</span><span>리스크 · 다음 단계</span></div>
+  <div class="toc"><span>3대 축 · 페르소나</span><span>루프 · 사람 게이트 · 하네스</span><span>Code Graph · QA 대비</span><span>KPI · 진척 · 조기 경보</span><span>리스크 · 다음 단계</span></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>11</span></div>
 </section>
 
-<!-- HYBRID -->
-<section class="slide">
-  <header style="margin-bottom:18px"><div class="kicker">Hybrid</div><h2>모든 Task는 시나리오 루프로, 위험도만큼 사람이 더 본다</h2></header>
-  <div class="grid" style="grid-template-columns:0.85fr 1.25fr;gap:26px;height:480px">
-    <div class="vflow" style="gap:10px">
-      <div class="kicker" style="color:var(--sub);margin:0">구조</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div class="lay" style="border-radius:12px;padding:14px;background:var(--human-soft);border:1.5px solid #ffd2b5;font-size:13px"><b style="display:block;font-size:15px;color:var(--human)">🔍 검수</b>설계 확정 · 고위험 코드 검수</div>
-        <div class="lay" style="border-radius:12px;padding:14px;background:var(--brand-soft);border:1.5px solid #c5d3ff;font-size:13px"><b style="display:block;font-size:15px;color:var(--brand)">🔁 루프 모드</b>사람은 결과 판정</div>
-      </div>
-      <div class="stack">
-        <div class="lay" style="background:var(--p1s);border:1.5px dashed var(--p1)"><b style="color:var(--p1)">v2 · 확장</b>시나리오 · 공통 완료조건 · 검사기 · 루프 운영 · Code Graph</div>
-        <div class="lay" style="background:var(--teal-soft);border:2px solid var(--teal)"><b style="color:var(--teal)">v1 · 팀이 만든 검수 하네스 (기반)</b>마이데이터 가이드라인 · Spring/DDD 방법론 · 아키텍처 경계 체크 · 테스트 게이트</div>
-      </div>
-      <div class="callout h" style="font-size:13.5px;margin-top:6px"><b>기존</b> 코드를 하나하나 검수하고 리스크를 검토해 품질을 지켰다<br><b>지금</b> 같은 기준을 테스트 시나리오에 담아 <b>결과로 판정</b>한다</div>
-    </div>
-    <div class="mx">
-      <div class="ya">위험도<br>높음</div>
-      <div class="q" style="border-color:#ffd2b5;background:var(--human-soft)"><div class="m" style="color:var(--human)">🔍 → 🔁 설계 확정 후 루프 + 코드 검수</div><div class="e">아키텍처 결정 · 외부 연동 · 레거시</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div class="q" style="border-color:#c5d3ff;background:#f6f8ff"><div class="m" style="color:var(--brand)">🔁 루프 + 고위험 코드 검수</div><div class="e">인증 · 토큰 · 암호화 · 전송요구</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div class="ya">위험도<br>낮음</div>
-      <div class="q" style="border-color:#d6cbff;background:var(--p1s)"><div class="m" style="color:var(--p1)">🔍 → 🔁 검수로 탐색 후 시나리오화</div><div class="e">요구가 모호한 신규 기능 · 화면 흐름</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div class="q" style="border-color:var(--brand);background:var(--brand-soft);border-width:2px"><div class="m" style="color:var(--brand)">🔁 루프 · 템플릿 시나리오</div><div class="e">정보 API · 조회 · 배치 · 반복 패턴</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div></div><div class="xa">시나리오 작성 어려움 ←</div><div class="xa">→ 시나리오 작성 가능</div>
-    </div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>12</span></div>
-</section>
 
 <!-- 3. 3대 축 -->
 <section class="slide">
@@ -673,7 +645,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div class="ax"><span class="k" style="color:var(--teal)">HARNESS · WHERE</span><span>AI가 <b style="color:var(--ink)">실수하기 어려운 환경</b>을 만든다</span></div>
     <div class="ax"><span class="k" style="color:var(--brand)">LOOP · HOW</span><span><b style="color:var(--ink)">생성 → 검증 → 피드백</b>을 통과할 때까지 반복</span></div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>13</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>12</span></div>
 </section>
 
 <!-- 4. 페르소나 -->
@@ -706,7 +678,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     </div>
   </div>
   <div class="callout h" style="margin-top:18px">시나리오는 <b>업무 이해도 높은 개발자(사람)</b>가 쓴다 · AI 페르소나는 점검 · 구현 · 검증을 맡는다</div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>14</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>13</span></div>
 </section>
 
 <!-- 6. 루프 구성 초안 -->
@@ -769,7 +741,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       </div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>15</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>14</span></div>
 </section>
 
 <!-- 7. Human gates -->
@@ -805,12 +777,12 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       </div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>16</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>15</span></div>
 </section>
 
 <!-- 8. Harness -->
 <section class="slide">
-  <header style="margin-bottom:12px"><div class="kicker">Harness Engineering</div><h2>AI가 실수하기 어려운 작업 환경을 먼저 만든다</h2></header>
+  <header style="margin-bottom:6px"><div class="kicker">Harness Engineering</div><h2>AI가 실수하기 어려운 작업 환경을 먼저 만든다</h2></header>
   <svg viewBox="0 0 1152 400" width="1152" height="400" role="img" aria-label="에이전트를 둘러싼 컨텍스트, 도구, 가드레일, 검증, 관측 구조">
     <defs>
       <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f99ab"/></marker>
@@ -851,45 +823,15 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span class="kicker" style="margin:0 6px 0 0;color:var(--sub)">개선 사이클</span>
     <span class="chip">실패 · 반려</span><span style="color:#b6bfcd">▶</span><span class="chip">원인 분류</span><span style="color:#b6bfcd">▶</span><span class="chip">규칙 · 예제 · 도구 보강</span><span style="color:#b6bfcd">▶</span><span class="chip">재발률 주간 점검</span><span style="color:#b6bfcd">↺</span>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>17</span></div>
+  <div class="callout h" style="margin-top:10px;font-size:13.5px"><b>기반은 팀이 만든 기존 하네스</b> (마이데이터 가이드라인 · Spring/DDD 방법론 · 아키텍처 경계 체크 · 테스트 게이트) · 그 위에 시나리오 · 공통 완료조건 · 검사기를 확장</div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>16</span></div>
 </section>
 
-<!-- HARNESS DIAG -->
-<section class="slide c">
-  <header><div class="kicker">Harness Gap</div><h2>기존 하네스를 기반으로, 자율 루프에 필요한 만큼 확장한다</h2></header>
-  <div class="hz">
-    <div class="col">
-      <div class="ct" style="color:var(--teal)">v1 · 팀 자산 (유지)</div>
-      <div class="hc gd"><span class="tg">가이드</span><b>마이데이터 가이드라인</b><small>읽고 따르길 기대</small></div>
-      <div class="hc gd"><span class="tg">가이드</span><b>Spring · DDD 방법론</b><small>읽고 따르길 기대</small></div>
-      <div class="hc ck"><span class="tg">검사기</span><b>아키텍처 경계 체크</b><small>관련 도메인만 · 위배 탐지</small></div>
-      <div class="hc ck"><span class="tg">검사기</span><b>테스트 전량 통과</b><small>CI 게이트</small></div>
-    </div>
-    <div class="ar">➜</div>
-    <div class="col">
-      <div class="ct" style="color:var(--brand)">확장 · 가이드를 검사기로도</div>
-      <div class="hc up"><b>규격 검사기</b><small>표준 API 계약 테스트 · 오류코드 · 필드 포맷 · 필수 헤더</small></div>
-      <div class="hc up"><b>구조 규칙 테스트</b><small>애그리거트 경계 · 레이어 의존 방향</small></div>
-      <div class="hc up"><b>공통 완료조건 (비기능)</b><small>마스킹 · 암호화 · 오류코드 · 감사로그 · 응답시간</small></div>
-      <div class="hc up"><b>시나리오 무결성</b><small>숨김 시나리오 · 구현 측 수정 금지 · 삭제/스킵 감지</small></div>
-    </div>
-    <div class="ar">+</div>
-    <div class="col">
-      <div class="ct" style="color:var(--p1)">추가 · 자율 루프용</div>
-      <div class="hc nw"><b>Task 범위 제한</b><small>지정 모듈 밖 수정 차단</small></div>
-      <div class="hc nw"><b>보안 검사</b><small>개인정보 로깅 · 시크릿 탐지</small></div>
-      <div class="hc nw"><b>루프 운영</b><small>Task 큐 · 재시도 상한 · 에스컬레이션</small></div>
-      <div class="hc nw"><b>관측</b><small>Task당 사람 시간 · 반려 사유 로그</small></div>
-    </div>
-  </div>
-  <div class="callout" style="margin-top:22px">가이드는 그대로 <b>컨텍스트</b>로 쓰고, 사람이 빠지는 루프 구간을 위해 <b>같은 규칙을 검사기로도</b> 만든다 · 확장분은 검수 모드에서도 공유 (P0 ~ 착수 2주 내 구축)</div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>18</span></div>
-</section>
 
 <!-- 9. Code Graph -->
 <section class="slide">
   <header><div class="kicker">Code Graph</div><h2>머지될 때마다 코드를 Graph DB에 쌓는다</h2></header>
-  <div class="grid" style="grid-template-columns:1.5fr 1fr;flex:1;margin-bottom:24px">
+  <div class="grid" style="grid-template-columns:1.5fr 1fr;flex:1;margin-bottom:12px">
     <div class="card" style="background:#fff;padding:12px">
       <svg viewBox="0 0 640 400" width="100%" height="100%" role="img" aria-label="Scenario, Task, Code, Test 노드와 관계를 나타낸 그래프 모델">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b2"/></marker></defs>
@@ -934,36 +876,10 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="tile"><div class="ic">🤖</div><div><b>AI 컨텍스트</b><span>관련 코드를 그래프로 찾아 읽음</span></div></div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>19</span></div>
+  <div class="callout" style="font-size:13.5px;margin-bottom:24px"><b>QA 투입 대비</b> · 추적 매트릭스 자동 생성 · 개발 시나리오 = 회귀 세트 · 결함 API에서 영향 범위 역추적</div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>17</span></div>
 </section>
 
-<!-- 11. QA 대비 -->
-<section class="slide c">
-  <header><div class="kicker">QA Readiness</div><h2>테스터가 들어오는 날, 그래프 위에서 바로 시작한다</h2></header>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px">
-    <div class="tile"><div class="ic">🗺️</div><div><b>추적 매트릭스</b><span>요구사항 → 시나리오 → 코드 → 결과 자동 생성</span></div></div>
-    <div class="tile"><div class="ic">📝</div><div><b>시나리오 재사용</b><span>개발 시나리오가 그대로 QA · 회귀 세트</span></div></div>
-    <div class="tile"><div class="ic">🎯</div><div><b>영향 범위</b><span>결함 API에서 역추적, 회귀 대상 축소</span></div></div>
-  </div>
-  <div class="card" style="background:#fff;margin-top:26px;padding:22px 22px">
-    <div class="kicker" style="color:var(--sub);margin-bottom:14px">결함 처리 루프</div>
-    <div class="qf">
-      <div class="qn">🐞 결함 등록<small>테스터</small></div>
-      <div class="qa">›</div>
-      <div class="qn" style="border-color:var(--teal);background:var(--teal-soft)">🕸️ 그래프 역추적<small>API → Class → Task → 시나리오</small></div>
-      <div class="qa">›</div>
-      <div class="vflow" style="gap:10px">
-        <div class="qn" style="border-color:var(--p1);background:var(--p1s);padding:10px">시나리오 결함<small>① 시나리오 루프 · G1 재승인</small></div>
-        <div class="qn" style="border-color:var(--p2);background:var(--p2s);padding:10px">구현 결함<small>② Dev 루프</small></div>
-      </div>
-      <div class="qa">›</div>
-      <div class="qn">🔁 회귀 테스트<small>영향 범위만</small></div>
-      <div class="qa">›</div>
-      <div class="qn" style="border:2px solid var(--human);background:var(--human-soft)">🧑 재검증<small>테스터 종료</small></div>
-    </div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>20</span></div>
-</section>
 
 <!-- KPI -->
 <section class="slide">
@@ -988,7 +904,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <p class="sub" style="font-size:12.5px;margin-top:10px">목표값은 착수 4주 실측 (1/29)으로 보정</p>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>21</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>18</span></div>
 </section>
 
 <!-- 10. 진척률 -->
@@ -1012,7 +928,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="srow"><span>조회 API</span><div class="sbar"><span style="width:5%;background:var(--teal)"></span><span style="width:10%;background:var(--brand)"></span><span style="width:25%;background:#91a7ff"></span><span style="width:60%;background:#c5cbd6"></span></div><span class="sub">5%</span></div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>22</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>19</span></div>
 </section>
 
 <!-- GO/NO-GO -->
@@ -1044,7 +960,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       </table>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>23</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>20</span></div>
 </section>
 
 <!-- SDD RISK -->
@@ -1061,24 +977,9 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <tr><td>하네스 미완 상태 착수</td><td>파일럿 없이 착수 → 초반 검사기 · 완료조건 공백</td><td>P0에서 공통 완료조건 우선 · 공백 영역은 고위험 코드 검수로 보완</td></tr>
     <tr><td>보안 · 실행 환경</td><td>개인신용정보 · 사내망 제약으로 에이전트 실행 제한</td><td>실행 환경 · 데이터 반출 정책 P0에서 확정</td></tr>
   </table>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>24</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>21</span></div>
 </section>
 
-<!-- 12. 리스크 -->
-<section class="slide c">
-  <header><div class="kicker">Risks</div><h2>프로젝트 운영 리스크와 대응</h2></header>
-  <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
-    <div class="rk"><div class="r">⚠️ 시나리오 품질 편차</div><div class="ar">→</div><div class="m">시나리오 템플릿 · G1 체크리스트 · 초기 2주 집중 점검</div></div>
-    <div class="rk"><div class="r">⚠️ 마이데이터 규격 오해석</div><div class="ar">→</div><div class="m">규격을 하네스 컨텍스트로 · 담당자 승인</div></div>
-    <div class="rk"><div class="r">⚠️ 결과 판정 과신</div><div class="ar">→</div><div class="m">고위험 코드 리뷰 · 무작위 코드 샘플링</div></div>
-    <div class="rk"><div class="r">⚠️ 무한 루프 · 비용</div><div class="ar">→</div><div class="m">재시도 상한 N · Task당 비용 모니터링</div></div>
-    <div class="rk"><div class="r">⚠️ 병렬 Task 충돌</div><div class="ar">→</div><div class="m">Task 파일 범위 명시 · 의존 기반 스케줄</div></div>
-    <div class="rk"><div class="r">⚠️ 2월 말 목표 미달</div><div class="ar">→</div><div class="m">주간 조기 경보 · 1/29 실측 보정 · 버퍼 1.5주</div></div>
-    <div class="rk"><div class="r">⚠️ 추가 요구 지연 유입</div><div class="ar">→</div><div class="m">2/19 마감 · 이후는 QA 기간 또는 2차</div></div>
-    <div class="rk"><div class="r">⚠️ 그래프 ↔ 코드 불일치</div><div class="ar">→</div><div class="m">머지마다 인덱싱 · TASK-ID 없는 PR 차단</div></div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>25</span></div>
-</section>
 
 <!-- 13. Next -->
 <section class="slide c">
@@ -1108,7 +1009,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       </ul>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>26</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>22</span></div>
 </section>
 
 
