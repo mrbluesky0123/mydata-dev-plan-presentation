@@ -285,6 +285,23 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
 .rt td:first-child{font-weight:700;white-space:nowrap}
 .hot{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:var(--p4);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 
+
+/* v7 sections */
+.divider{justify-content:center;border-left:10px solid var(--brand)}
+.divider .num{font-size:120px;font-weight:900;line-height:1;color:var(--brand);letter-spacing:-.04em}
+.divider h1{font-size:52px;margin-top:8px}
+.divider .lead{font-size:18px;color:var(--sub);margin-top:12px}
+.divider .toc{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.divider .toc span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.agenda .ag{border-radius:16px;border:1px solid var(--line);background:#fff;padding:24px 22px;border-top:6px solid var(--brand)}
+.agenda .ag .n{font-size:44px;font-weight:900;color:var(--brand);line-height:1}
+.agenda .ag h3{font-size:22px;margin:8px 0 4px}
+.agenda .ag p{font-size:14px;color:var(--sub);margin-bottom:14px}
+.agenda .ag ol{list-style:none;display:flex;flex-direction:column;gap:7px;counter-reset:a}
+.agenda .ag li{font-size:14.5px;padding-left:22px;position:relative}
+.agenda .ag li::before{counter-increment:a;content:counter(a);position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:4px;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:800;text-align:center;line-height:16px}
+
 @media print{
   @page{size:1280px 720px;margin:0}
   html{scroll-snap-type:none}
@@ -311,7 +328,23 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span>Harness Engineering</span>
     <span>Loop Engineering</span>
   </div>
-  <div class="foot"><span>초안 v0.6 · 2026.11</span><span>내부 검토용</span></div>
+  <div class="foot"><span>초안 v0.7 · 2026.11</span><span>내부 검토용</span></div>
+</section>
+
+<!-- AGENDA -->
+<section class="slide c">
+  <header><div class="kicker">Contents</div><h2>목표 → 일정 → 실행계획</h2></header>
+  <div class="agenda"><div class="ag"><div class="n">01</div><h3>목표</h3><p>무엇을, 얼마나 줄이나</p><ol><li>현재 위치</li><li>목표 · 3월 말 1차 완료</li><li>단축 근거 · 사람 시간 60% 절감</li></ol></div><div class="ag"><div class="n">02</div><h3>일정</h3><p>언제, 어떤 순서로</p><ol><li>마스터 일정 · 마일스톤</li><li>단계별 범위 · 활동 · 종료 기준</li><li>P0 · Spec & Task 2주</li></ol></div><div class="ag"><div class="n">03</div><h3>실행계획</h3><p>어떻게 하고, 어떻게 관리하나</p><ol><li>하이브리드 · 3대 축 · 페르소나</li><li>루프 · 사람 게이트 · 하네스</li><li>Code Graph · QA 대비</li><li>KPI · 진척 · Go/No-Go</li><li>리스크 · 다음 단계</li></ol></div></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>01</span></div>
+</section>
+
+<!-- SECTION 01 -->
+<section class="slide divider">
+  <div class="num">01</div>
+  <h1>목표</h1>
+  <div class="lead">무엇을, 얼마나 줄이나</div>
+  <div class="toc"><span>현재 위치</span><span>목표 · 3월 말 1차 완료</span><span>단축 근거 · 사람 시간 60% 절감</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>02</span></div>
 </section>
 
 <!-- 2. 현재 위치 -->
@@ -345,7 +378,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <p class="sub" style="margin-top:14px;font-size:14px">Spec ID 하나로 Task · 코드 · 테스트까지 끝까지 추적</p>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>01</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>03</span></div>
 </section>
 
 <!-- GOAL -->
@@ -376,36 +409,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="sub" style="font-size:13.5px;margin-top:4px">조건: 추가 요구 <b style="color:var(--ink)">3/12 마감</b> · 이후 유입은 QA 기간 또는 2차</div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>02</span></div>
-</section>
-
-<!-- HYBRID -->
-<section class="slide">
-  <header style="margin-bottom:18px"><div class="kicker">Hybrid</div><h2>페어 하네스 v1 위에 루프 v2를 얹는다</h2></header>
-  <div class="grid" style="grid-template-columns:0.85fr 1.25fr;gap:26px;height:480px">
-    <div class="vflow" style="gap:10px">
-      <div class="kicker" style="color:var(--sub);margin:0">구조</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div class="lay" style="border-radius:12px;padding:14px;background:var(--human-soft);border:1.5px solid #ffd2b5;font-size:13px"><b style="display:block;font-size:15px;color:var(--human)">🧑 페어 모드</b>사람이 실시간 판단</div>
-        <div class="lay" style="border-radius:12px;padding:14px;background:var(--brand-soft);border:1.5px solid #c5d3ff;font-size:13px"><b style="display:block;font-size:15px;color:var(--brand)">🔁 루프 모드</b>사람은 예외 판정</div>
-      </div>
-      <div class="stack">
-        <div class="lay" style="background:var(--p1s);border:1.5px dashed var(--p1)"><b style="color:var(--p1)">v2 · 확장</b>Spec · 승격된 검사기 · 루프 운영 · Code Graph</div>
-        <div class="lay" style="background:var(--teal-soft);border:2px solid var(--teal)"><b style="color:var(--teal)">v1 · 팀이 만든 페어 하네스 (기반)</b>마이데이터 가이드라인 · Spring/DDD 방법론 · 아키텍처 경계 체크 · 테스트 게이트</div>
-      </div>
-      <p class="sub" style="font-size:13px;margin-top:4px">v1이 없으면 v2도 없다 · 두 모드 모두 같은 하네스를 쓴다</p>
-    </div>
-    <div class="mx">
-      <div class="ya">위험도<br>높음</div>
-      <div class="q" style="border-color:#ffd2b5;background:var(--human-soft)"><div class="m" style="color:var(--human)">🧑 페어</div><div class="e">아키텍처 결정 · 장애 분석 · 외부 연동 · 레거시</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div class="q" style="border-color:#c5d3ff;background:#f6f8ff"><div class="m" style="color:var(--brand)">🔁 루프 + 사람 전수 리뷰</div><div class="e">인증 · 토큰 · 암호화 · 전송요구</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div class="ya">위험도<br>낮음</div>
-      <div class="q" style="border-color:#d6cbff;background:var(--p1s)"><div class="m" style="color:var(--p1)">🧑 → 🔁 페어로 탐색 후 Spec화</div><div class="e">요구가 모호한 신규 기능 · 화면 흐름</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div class="q" style="border-color:var(--brand);background:var(--brand-soft);border-width:2px"><div class="m" style="color:var(--brand)">🔁 루프</div><div class="e">정보 API · 조회 · 배치 · 반복 패턴</div><div class="n">Task <span class="ph">N</span>개</div></div>
-      <div></div><div class="xa">명세 어려움 ←</div><div class="xa">→ 명세 가능</div>
-    </div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>03</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>04</span></div>
 </section>
 
 <!-- WHY 30 -->
@@ -438,7 +442,121 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     </div>
   </div>
   <p class="sub" style="font-size:12px;margin-top:8px">※ 비율은 가정 · 모드 비중은 P0 Task 분류, 절감률은 P1 A/B 실측으로 확정 · 페어 15%는 v2 검사기 공유 효과 · 리뷰 효율화는 고위험 영역 제외</p>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>04</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>05</span></div>
+</section>
+
+<!-- SECTION 02 -->
+<section class="slide divider">
+  <div class="num">02</div>
+  <h1>일정</h1>
+  <div class="lead">언제, 어떤 순서로</div>
+  <div class="toc"><span>마스터 일정 · 마일스톤</span><span>단계별 범위 · 활동 · 종료 기준</span><span>P0 · Spec & Task 2주</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>06</span></div>
+</section>
+
+<!-- MASTER SCHEDULE -->
+<section class="slide c">
+  <header><div class="kicker">Master Schedule</div><h2>마스터 일정: 1차 범위 3/26, 전체 개발 5/7</h2></header>
+  <div class="tl" style="--lw:130px">
+    <div class="tl-axis"><span style="left:0.000%">12월</span><span style="left:7.562%">1월</span><span style="left:20.588%">2월</span><span style="left:32.353%">3월</span><span style="left:45.382%">4월</span><span style="left:57.971%">5월</span><span style="left:71.000%">6월</span><span style="left:83.618%">7월</span><span style="left:96.647%">8월</span></div><div class="tl-grid"><i style="left:7.562%"></i><i style="left:20.588%"></i><i style="left:32.353%"></i><i style="left:45.382%"></i><i style="left:57.971%"></i><i style="left:71.000%"></i><i style="left:83.618%"></i><i style="left:96.647%"></i></div>
+    <div class="tl-row" style="margin-top:12px"><div class="lb">기존 계획<small>페어 · QA 제외</small></div><div class="tl-track"><div class="tl-bar base" style="left:0.000%;width:67.941%;">1차 범위 · 23.1주</div><div class="tl-bar base" style="left:67.941%;width:29.118%;background:#c5cbd6;color:#5b6678">추가 요구 예비</div></div></div>
+    <div class="tl-row"><div class="lb" style="color:var(--brand)">AI-Driven</div><div class="tl-track">
+      <div class="tl-hol" style="left:4.618%;width:2.941%">연말</div>
+      <div class="tl-hol" style="left:22.353%;width:1.765%">설</div>
+      <div class="tl-bar " style="left:0.000%;width:5.882%;background:var(--p1)">P0</div><div class="tl-bar " style="left:5.882%;width:11.765%;background:#5b6678">P1 파일럿</div><div class="tl-bar " style="left:17.647%;width:23.529%;background:var(--brand)">P2 · 1차 범위</div><div class="tl-bar " style="left:41.176%;width:2.941%;background:repeating-linear-gradient(135deg,#e8eeff 0 6px,#d3defd 6px 12px);color:var(--brand);border:1.5px dashed var(--brand)"></div><div class="tl-bar " style="left:44.118%;width:14.706%;background:var(--p2)">P3 · 추가</div><div class="tl-bar " style="left:58.824%;width:2.941%;background:var(--teal)"></div>
+    </div></div>
+    <div class="tl-row"><div class="lb" style="color:var(--p1)">추가 요구 Spec<small>수시 유입</small></div><div class="tl-track"><div class="tl-bar " style="left:20.588%;width:17.647%;background:var(--p1s);color:var(--p1);border:1.5px dashed var(--p1)">수시 Spec화 · G1 → 3/12 마감</div></div></div>
+    <div class="tl-row"><div class="lb" style="color:var(--teal)">통합테스트 · QA</div><div class="tl-track"><div class="tl-bar qa" style="left:61.765%;width:38.235%;">5/10~ 조기 착수 (기존 대비 +12주)</div></div></div>
+    <div class="tl-row" style="min-height:84px"><div class="lb" style="color:var(--human)">마일스톤</div><div class="tl-track" style="height:80px"><div class="ms-pt" style="left:4.618%;top:4px"><i></i>M0<small>12/24 Spec 승인</small></div><div class="ms-pt" style="left:17.647%;top:40px"><i></i>M1<small>1/22 Go/No-Go</small></div><div class="ms-pt" style="left:38.235%;top:4px"><i></i>M2<small>3/12 추가 요구 마감</small></div><div class="ms-pt" style="left:44.118%;top:40px"><i></i>M3<small>3/26 1차 개발 완료</small></div><div class="ms-pt" style="left:61.765%;top:4px"><i></i>M4<small>5/7 전체 개발 완료</small></div></div></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:18px;font-size:13px;flex-wrap:wrap">
+    <span class="chip"><b style="color:var(--p1)">P0</b> Spec·Task 12/14–12/24 · 2주</span>
+    <span class="chip"><b>P1</b> 파일럿 12/28–1/22 · 4주</span>
+    <span class="chip"><b style="color:var(--brand)">P2</b> 1차 범위 1/25–3/26 · 9주 (버퍼 1주)</span>
+    <span class="chip"><b style="color:var(--p2)">P3</b> 추가 요구 3/29–4/30 · 5주</span>
+    <span class="chip"><b style="color:var(--teal)">P4</b> 안정화 5/3–5/7 · 1주</span>
+  </div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>07</span></div>
+</section>
+
+<!-- PHASE PLAN -->
+<section class="slide c">
+  <header style="margin-bottom:20px"><div class="kicker">Phase Plan</div><h2>단계별 계획: 범위 · 활동 · 종료 기준</h2></header>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px;height:440px">
+    <div class="ph-card"><div class="hd" style="background:var(--p1)"><b>P0 · Spec & Task</b><small>12/14 – 12/24 · 2주</small></div><div class="bd"><div class="sc">1차 범위 Spec화 · Task 200+</div><ul><li>Spec 작성 → G1</li><li>Task PR 단위 재분해 → G2</li><li>Task 모드 분류 (루프 / 페어)</li><li>크리티컬 패스 · 동시 작업 폭 측정</li></ul><div class="ex">Exit · M0 · Spec 100% 승인</div></div></div>
+    <div class="ph-card"><div class="hd" style="background:#5b6678"><b>P1 · 파일럿 · A/B</b><small>12/28 – 1/22 · 4주</small></div><div class="bd"><div class="sc">기능 <span class="ph">N</span>본 (1차의 ~10%)</div><ul><li>하네스 확장 (가이드 → 검사기)</li><li>페어 vs 루프 A/B 실측</li><li>리뷰 효율화 방식 검증</li></ul><div class="ex">Exit · M1 · Go / No-Go</div></div></div>
+    <div class="ph-card"><div class="hd" style="background:var(--brand)"><b>P2 · 1차 범위</b><small>1/25 – 3/26 · 9주</small></div><div class="bd"><div class="sc">기능 <span class="ph">N</span>본 (1차 나머지)<br><span class="sub" style="font-weight:500">마지막 1주 = 버퍼</span></div><ul><li>Dev 루프 <span class="ph">N</span>트랙 병렬</li><li>추가 요구 Spec화 병행 (3/12 마감)</li><li>G3 위험도별 리뷰 · 정밀 재리뷰</li></ul><div class="ex">Exit · M3 · 1차 100% Verified</div></div></div>
+    <div class="ph-card"><div class="hd" style="background:var(--p2)"><b>P3 · 추가 요구</b><small>3/29 – 4/30 · 5주</small></div><div class="bd"><div class="sc">3/12까지 승인된 추가 요구</div><ul><li>그래프 영향도 → 변경 Task</li><li>QA 시나리오 초안 생성</li><li>추적 매트릭스 자동화</li></ul><div class="ex">Exit · 추가 요구 100% Verified</div></div></div>
+    <div class="ph-card"><div class="hd" style="background:var(--teal)"><b>P4 · 안정화</b><small>5/3 – 5/7 · 1주</small></div><div class="bd"><div class="sc">잔여 · 결함</div><ul><li>잔여 · 결함 정리</li><li>산출물 자동 생성</li><li>통합테스트 환경 인계</li></ul><div class="ex">Exit · M4 · 전체 개발 완료</div></div></div>
+  </div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>08</span></div>
+</section>
+
+<!-- 5. 2주 계획 -->
+<section class="slide">
+  <header style="margin-bottom:18px"><div class="kicker">P0 상세 · 12/14 – 12/24</div><h2>2주 동안 Spec과 Task를 만들고, 두 번 승인받는다</h2></header>
+  <div class="gantt">
+    <div class="gl"><div></div><div></div><div></div><div></div><div></div><div class="g"></div><div></div><div></div><div></div><div></div><div class="g"></div></div>
+    <div class="lbl"></div>
+    <div class="wk" style="grid-column:2/7">WEEK 1 · Spec 변환</div>
+    <div class="wk" style="grid-column:7/12">WEEK 2 · Task 분해</div>
+    <div class="lbl"></div>
+    <div class="hd">D1</div><div class="hd">D2</div><div class="hd">D3</div><div class="hd">D4</div><div class="hd">D5</div><div class="hd">D6</div><div class="hd">D7</div><div class="hd">D8</div><div class="hd">D9</div><div class="hd">D10</div>
+
+    <div class="lbl">템플릿 · 가이드 확정</div><div class="b" style="grid-column:2/4;background:#5b6678">공통</div>
+    <div class="lbl">용어집 · 표준 규격 정리</div><div class="b" style="grid-column:2/5;background:var(--p1)">마데</div>
+    <div class="lbl">Spec 초안 생성</div><div class="b" style="grid-column:3/6;background:var(--p1)">마데</div>
+    <div class="lbl">기술 · 수용기준 검토</div><div class="b" style="grid-column:4/7;background:linear-gradient(90deg,var(--p2) 50%,var(--p3) 50%)">개발 · 테스트</div>
+    <div class="lbl" style="color:var(--human)">Gate 1 · Spec 승인</div><div class="ms" style="grid-column:6/7"><i></i></div>
+    <div class="lbl">Task 분해</div><div class="b" style="grid-column:7/10;background:var(--p2)">개발</div>
+    <div class="lbl">의존 그래프 · 순서</div><div class="b" style="grid-column:8/10;background:var(--p2)">개발</div>
+    <div class="lbl">테스트 전략 · DoD</div><div class="b" style="grid-column:8/11;background:var(--p3)">테스트</div>
+    <div class="lbl">파일럿 하네스 리허설</div><div class="b" style="grid-column:9/12;background:#5b6678">공통</div>
+    <div class="lbl" style="color:var(--human)">Gate 2 · Task 승인</div><div class="ms" style="grid-column:11/12"><i></i></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px">
+    <div class="legend"><span><i style="background:var(--p1)"></i>마이데이터</span><span><i style="background:var(--p2)"></i>개발</span><span><i style="background:var(--p3)"></i>테스트</span><span><i style="background:#5b6678"></i>공통</span><span><i style="background:var(--human);transform:rotate(45deg)"></i>사람 승인</span></div>
+    <div style="font-size:14px"><b>Exit</b> <span class="sub">— Spec 100% 승인 · 의존 순환 0 · 파일럿 Task 완주</span></div>
+  </div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>09</span></div>
+</section>
+
+<!-- SECTION 03 -->
+<section class="slide divider">
+  <div class="num">03</div>
+  <h1>실행계획</h1>
+  <div class="lead">어떻게 하고, 어떻게 관리하나</div>
+  <div class="toc"><span>하이브리드 · 3대 축 · 페르소나</span><span>루프 · 사람 게이트 · 하네스</span><span>Code Graph · QA 대비</span><span>KPI · 진척 · Go/No-Go</span><span>리스크 · 다음 단계</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>10</span></div>
+</section>
+
+<!-- HYBRID -->
+<section class="slide">
+  <header style="margin-bottom:18px"><div class="kicker">Hybrid</div><h2>페어 하네스 v1 위에 루프 v2를 얹는다</h2></header>
+  <div class="grid" style="grid-template-columns:0.85fr 1.25fr;gap:26px;height:480px">
+    <div class="vflow" style="gap:10px">
+      <div class="kicker" style="color:var(--sub);margin:0">구조</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="lay" style="border-radius:12px;padding:14px;background:var(--human-soft);border:1.5px solid #ffd2b5;font-size:13px"><b style="display:block;font-size:15px;color:var(--human)">🧑 페어 모드</b>사람이 실시간 판단</div>
+        <div class="lay" style="border-radius:12px;padding:14px;background:var(--brand-soft);border:1.5px solid #c5d3ff;font-size:13px"><b style="display:block;font-size:15px;color:var(--brand)">🔁 루프 모드</b>사람은 예외 판정</div>
+      </div>
+      <div class="stack">
+        <div class="lay" style="background:var(--p1s);border:1.5px dashed var(--p1)"><b style="color:var(--p1)">v2 · 확장</b>Spec · 승격된 검사기 · 루프 운영 · Code Graph</div>
+        <div class="lay" style="background:var(--teal-soft);border:2px solid var(--teal)"><b style="color:var(--teal)">v1 · 팀이 만든 페어 하네스 (기반)</b>마이데이터 가이드라인 · Spring/DDD 방법론 · 아키텍처 경계 체크 · 테스트 게이트</div>
+      </div>
+      <p class="sub" style="font-size:13px;margin-top:4px">v1이 없으면 v2도 없다 · 두 모드 모두 같은 하네스를 쓴다</p>
+    </div>
+    <div class="mx">
+      <div class="ya">위험도<br>높음</div>
+      <div class="q" style="border-color:#ffd2b5;background:var(--human-soft)"><div class="m" style="color:var(--human)">🧑 페어</div><div class="e">아키텍처 결정 · 장애 분석 · 외부 연동 · 레거시</div><div class="n">Task <span class="ph">N</span>개</div></div>
+      <div class="q" style="border-color:#c5d3ff;background:#f6f8ff"><div class="m" style="color:var(--brand)">🔁 루프 + 사람 전수 리뷰</div><div class="e">인증 · 토큰 · 암호화 · 전송요구</div><div class="n">Task <span class="ph">N</span>개</div></div>
+      <div class="ya">위험도<br>낮음</div>
+      <div class="q" style="border-color:#d6cbff;background:var(--p1s)"><div class="m" style="color:var(--p1)">🧑 → 🔁 페어로 탐색 후 Spec화</div><div class="e">요구가 모호한 신규 기능 · 화면 흐름</div><div class="n">Task <span class="ph">N</span>개</div></div>
+      <div class="q" style="border-color:var(--brand);background:var(--brand-soft);border-width:2px"><div class="m" style="color:var(--brand)">🔁 루프</div><div class="e">정보 API · 조회 · 배치 · 반복 패턴</div><div class="n">Task <span class="ph">N</span>개</div></div>
+      <div></div><div class="xa">명세 어려움 ←</div><div class="xa">→ 명세 가능</div>
+    </div>
+  </div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>11</span></div>
 </section>
 
 <!-- 3. 3대 축 -->
@@ -499,7 +617,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div class="ax"><span class="k" style="color:var(--teal)">HARNESS · WHERE</span><span>AI가 <b style="color:var(--ink)">실수하기 어려운 환경</b>을 만든다</span></div>
     <div class="ax"><span class="k" style="color:var(--brand)">LOOP · HOW</span><span><b style="color:var(--ink)">생성 → 검증 → 피드백</b>을 통과할 때까지 반복</span></div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>05</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>12</span></div>
 </section>
 
 <!-- 4. 페르소나 -->
@@ -531,7 +649,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="owner">🧑 Owner · 아키텍트</div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>06</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>13</span></div>
 </section>
 
 <!-- 6. 루프 구성 초안 -->
@@ -599,7 +717,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       </div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>07</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>14</span></div>
 </section>
 
 <!-- 7. Human gates -->
@@ -637,7 +755,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       </div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>08</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>15</span></div>
 </section>
 
 <!-- 8. Harness -->
@@ -683,7 +801,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span class="kicker" style="margin:0 6px 0 0;color:var(--sub)">개선 사이클</span>
     <span class="chip">실패 · 반려</span><span style="color:#b6bfcd">▶</span><span class="chip">원인 분류</span><span style="color:#b6bfcd">▶</span><span class="chip">규칙 · 예제 · 도구 보강</span><span style="color:#b6bfcd">▶</span><span class="chip">재발률 주간 점검</span><span style="color:#b6bfcd">↺</span>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>09</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>16</span></div>
 </section>
 
 <!-- HARNESS DIAG -->
@@ -715,74 +833,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     </div>
   </div>
   <div class="callout" style="margin-top:22px">가이드는 그대로 <b>컨텍스트</b>로 쓰고, 사람이 빠지는 루프 구간을 위해 <b>같은 규칙을 검사기로도</b> 만든다 · 확장분은 페어 모드에서도 공유 (P1에서 구축)</div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>10</span></div>
-</section>
-
-<!-- MASTER SCHEDULE -->
-<section class="slide c">
-  <header><div class="kicker">Master Schedule</div><h2>마스터 일정: 1차 범위 3/26, 전체 개발 5/7</h2></header>
-  <div class="tl" style="--lw:130px">
-    <div class="tl-axis"><span style="left:0.000%">12월</span><span style="left:7.562%">1월</span><span style="left:20.588%">2월</span><span style="left:32.353%">3월</span><span style="left:45.382%">4월</span><span style="left:57.971%">5월</span><span style="left:71.000%">6월</span><span style="left:83.618%">7월</span><span style="left:96.647%">8월</span></div><div class="tl-grid"><i style="left:7.562%"></i><i style="left:20.588%"></i><i style="left:32.353%"></i><i style="left:45.382%"></i><i style="left:57.971%"></i><i style="left:71.000%"></i><i style="left:83.618%"></i><i style="left:96.647%"></i></div>
-    <div class="tl-row" style="margin-top:12px"><div class="lb">기존 계획<small>페어 · QA 제외</small></div><div class="tl-track"><div class="tl-bar base" style="left:0.000%;width:67.941%;">1차 범위 · 23.1주</div><div class="tl-bar base" style="left:67.941%;width:29.118%;background:#c5cbd6;color:#5b6678">추가 요구 예비</div></div></div>
-    <div class="tl-row"><div class="lb" style="color:var(--brand)">AI-Driven</div><div class="tl-track">
-      <div class="tl-hol" style="left:4.618%;width:2.941%">연말</div>
-      <div class="tl-hol" style="left:22.353%;width:1.765%">설</div>
-      <div class="tl-bar " style="left:0.000%;width:5.882%;background:var(--p1)">P0</div><div class="tl-bar " style="left:5.882%;width:11.765%;background:#5b6678">P1 파일럿</div><div class="tl-bar " style="left:17.647%;width:23.529%;background:var(--brand)">P2 · 1차 범위</div><div class="tl-bar " style="left:41.176%;width:2.941%;background:repeating-linear-gradient(135deg,#e8eeff 0 6px,#d3defd 6px 12px);color:var(--brand);border:1.5px dashed var(--brand)"></div><div class="tl-bar " style="left:44.118%;width:14.706%;background:var(--p2)">P3 · 추가</div><div class="tl-bar " style="left:58.824%;width:2.941%;background:var(--teal)"></div>
-    </div></div>
-    <div class="tl-row"><div class="lb" style="color:var(--p1)">추가 요구 Spec<small>수시 유입</small></div><div class="tl-track"><div class="tl-bar " style="left:20.588%;width:17.647%;background:var(--p1s);color:var(--p1);border:1.5px dashed var(--p1)">수시 Spec화 · G1 → 3/12 마감</div></div></div>
-    <div class="tl-row"><div class="lb" style="color:var(--teal)">통합테스트 · QA</div><div class="tl-track"><div class="tl-bar qa" style="left:61.765%;width:38.235%;">5/10~ 조기 착수 (기존 대비 +12주)</div></div></div>
-    <div class="tl-row" style="min-height:84px"><div class="lb" style="color:var(--human)">마일스톤</div><div class="tl-track" style="height:80px"><div class="ms-pt" style="left:4.618%;top:4px"><i></i>M0<small>12/24 Spec 승인</small></div><div class="ms-pt" style="left:17.647%;top:40px"><i></i>M1<small>1/22 Go/No-Go</small></div><div class="ms-pt" style="left:38.235%;top:4px"><i></i>M2<small>3/12 추가 요구 마감</small></div><div class="ms-pt" style="left:44.118%;top:40px"><i></i>M3<small>3/26 1차 개발 완료</small></div><div class="ms-pt" style="left:61.765%;top:4px"><i></i>M4<small>5/7 전체 개발 완료</small></div></div></div>
-  </div>
-  <div style="display:flex;gap:8px;margin-top:18px;font-size:13px;flex-wrap:wrap">
-    <span class="chip"><b style="color:var(--p1)">P0</b> Spec·Task 12/14–12/24 · 2주</span>
-    <span class="chip"><b>P1</b> 파일럿 12/28–1/22 · 4주</span>
-    <span class="chip"><b style="color:var(--brand)">P2</b> 1차 범위 1/25–3/26 · 9주 (버퍼 1주)</span>
-    <span class="chip"><b style="color:var(--p2)">P3</b> 추가 요구 3/29–4/30 · 5주</span>
-    <span class="chip"><b style="color:var(--teal)">P4</b> 안정화 5/3–5/7 · 1주</span>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>11</span></div>
-</section>
-
-<!-- PHASE PLAN -->
-<section class="slide c">
-  <header style="margin-bottom:20px"><div class="kicker">Execution Plan</div><h2>단계별 실행계획: 범위 · 활동 · 종료 기준</h2></header>
-  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px;height:440px">
-    <div class="ph-card"><div class="hd" style="background:var(--p1)"><b>P0 · Spec & Task</b><small>12/14 – 12/24 · 2주</small></div><div class="bd"><div class="sc">1차 범위 Spec화 · Task 200+</div><ul><li>Spec 작성 → G1</li><li>Task PR 단위 재분해 → G2</li><li>Task 모드 분류 (루프 / 페어)</li><li>크리티컬 패스 · 동시 작업 폭 측정</li></ul><div class="ex">Exit · M0 · Spec 100% 승인</div></div></div>
-    <div class="ph-card"><div class="hd" style="background:#5b6678"><b>P1 · 파일럿 · A/B</b><small>12/28 – 1/22 · 4주</small></div><div class="bd"><div class="sc">기능 <span class="ph">N</span>본 (1차의 ~10%)</div><ul><li>하네스 확장 (가이드 → 검사기)</li><li>페어 vs 루프 A/B 실측</li><li>리뷰 효율화 방식 검증</li></ul><div class="ex">Exit · M1 · Go / No-Go</div></div></div>
-    <div class="ph-card"><div class="hd" style="background:var(--brand)"><b>P2 · 1차 범위</b><small>1/25 – 3/26 · 9주</small></div><div class="bd"><div class="sc">기능 <span class="ph">N</span>본 (1차 나머지)<br><span class="sub" style="font-weight:500">마지막 1주 = 버퍼</span></div><ul><li>Dev 루프 <span class="ph">N</span>트랙 병렬</li><li>추가 요구 Spec화 병행 (3/12 마감)</li><li>G3 위험도별 리뷰 · 정밀 재리뷰</li></ul><div class="ex">Exit · M3 · 1차 100% Verified</div></div></div>
-    <div class="ph-card"><div class="hd" style="background:var(--p2)"><b>P3 · 추가 요구</b><small>3/29 – 4/30 · 5주</small></div><div class="bd"><div class="sc">3/12까지 승인된 추가 요구</div><ul><li>그래프 영향도 → 변경 Task</li><li>QA 시나리오 초안 생성</li><li>추적 매트릭스 자동화</li></ul><div class="ex">Exit · 추가 요구 100% Verified</div></div></div>
-    <div class="ph-card"><div class="hd" style="background:var(--teal)"><b>P4 · 안정화</b><small>5/3 – 5/7 · 1주</small></div><div class="bd"><div class="sc">잔여 · 결함</div><ul><li>잔여 · 결함 정리</li><li>산출물 자동 생성</li><li>통합테스트 환경 인계</li></ul><div class="ex">Exit · M4 · 전체 개발 완료</div></div></div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>12</span></div>
-</section>
-
-<!-- 5. 2주 계획 -->
-<section class="slide">
-  <header style="margin-bottom:18px"><div class="kicker">P0 상세 · 12/14 – 12/24</div><h2>2주 동안 Spec과 Task를 만들고, 두 번 승인받는다</h2></header>
-  <div class="gantt">
-    <div class="gl"><div></div><div></div><div></div><div></div><div></div><div class="g"></div><div></div><div></div><div></div><div></div><div class="g"></div></div>
-    <div class="lbl"></div>
-    <div class="wk" style="grid-column:2/7">WEEK 1 · Spec 변환</div>
-    <div class="wk" style="grid-column:7/12">WEEK 2 · Task 분해</div>
-    <div class="lbl"></div>
-    <div class="hd">D1</div><div class="hd">D2</div><div class="hd">D3</div><div class="hd">D4</div><div class="hd">D5</div><div class="hd">D6</div><div class="hd">D7</div><div class="hd">D8</div><div class="hd">D9</div><div class="hd">D10</div>
-
-    <div class="lbl">템플릿 · 가이드 확정</div><div class="b" style="grid-column:2/4;background:#5b6678">공통</div>
-    <div class="lbl">용어집 · 표준 규격 정리</div><div class="b" style="grid-column:2/5;background:var(--p1)">마데</div>
-    <div class="lbl">Spec 초안 생성</div><div class="b" style="grid-column:3/6;background:var(--p1)">마데</div>
-    <div class="lbl">기술 · 수용기준 검토</div><div class="b" style="grid-column:4/7;background:linear-gradient(90deg,var(--p2) 50%,var(--p3) 50%)">개발 · 테스트</div>
-    <div class="lbl" style="color:var(--human)">Gate 1 · Spec 승인</div><div class="ms" style="grid-column:6/7"><i></i></div>
-    <div class="lbl">Task 분해</div><div class="b" style="grid-column:7/10;background:var(--p2)">개발</div>
-    <div class="lbl">의존 그래프 · 순서</div><div class="b" style="grid-column:8/10;background:var(--p2)">개발</div>
-    <div class="lbl">테스트 전략 · DoD</div><div class="b" style="grid-column:8/11;background:var(--p3)">테스트</div>
-    <div class="lbl">파일럿 하네스 리허설</div><div class="b" style="grid-column:9/12;background:#5b6678">공통</div>
-    <div class="lbl" style="color:var(--human)">Gate 2 · Task 승인</div><div class="ms" style="grid-column:11/12"><i></i></div>
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px">
-    <div class="legend"><span><i style="background:var(--p1)"></i>마이데이터</span><span><i style="background:var(--p2)"></i>개발</span><span><i style="background:var(--p3)"></i>테스트</span><span><i style="background:#5b6678"></i>공통</span><span><i style="background:var(--human);transform:rotate(45deg)"></i>사람 승인</span></div>
-    <div style="font-size:14px"><b>Exit</b> <span class="sub">— Spec 100% 승인 · 의존 순환 0 · 파일럿 Task 완주</span></div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>13</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>17</span></div>
 </section>
 
 <!-- 9. Code Graph -->
@@ -833,81 +884,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="tile"><div class="ic">🤖</div><div><b>AI 컨텍스트</b><span>관련 코드를 그래프로 찾아 읽음</span></div></div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>14</span></div>
-</section>
-
-<!-- KPI -->
-<section class="slide">
-  <header style="margin-bottom:16px"><div class="kicker">KPI</div><h2>매주 같은 숫자로 목표 대비 위치를 본다</h2></header>
-  <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px">
-    <div class="card" style="background:#fff;padding:14px 16px">
-      <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">누적 진척 (전체 범위 · Verified 기준)</h3>
-      <div class="legend"><span><i style="background:var(--brand)"></i>목표</span><span><i style="background:#aab3c2"></i>기존</span></div></div>
-      <svg viewBox="0 0 600 360" width="100%" role="img" aria-label="기존 계획 대비 목표 누적 진척 곡선"><line x1="46" y1="300.0" x2="585" y2="300.0" stroke="#eef1f5"/><text x="38" y="304.0" text-anchor="end" font-size="11" fill="#9aa3b2">0%</text><line x1="46" y1="231.0" x2="585" y2="231.0" stroke="#eef1f5"/><text x="38" y="235.0" text-anchor="end" font-size="11" fill="#9aa3b2">25%</text><line x1="46" y1="162.0" x2="585" y2="162.0" stroke="#eef1f5"/><text x="38" y="166.0" text-anchor="end" font-size="11" fill="#9aa3b2">50%</text><line x1="46" y1="93.0" x2="585" y2="93.0" stroke="#eef1f5"/><text x="38" y="97.0" text-anchor="end" font-size="11" fill="#9aa3b2">75%</text><line x1="46" y1="24.0" x2="585" y2="24.0" stroke="#eef1f5"/><text x="38" y="28.0" text-anchor="end" font-size="11" fill="#9aa3b2">100%</text><text x="48.0" y="318" font-size="11" fill="#9aa3b2">12월</text><text x="88.8" y="318" font-size="11" fill="#9aa3b2">1월</text><text x="159.0" y="318" font-size="11" fill="#9aa3b2">2월</text><text x="222.4" y="318" font-size="11" fill="#9aa3b2">3월</text><text x="292.6" y="318" font-size="11" fill="#9aa3b2">4월</text><text x="360.5" y="318" font-size="11" fill="#9aa3b2">5월</text><text x="430.7" y="318" font-size="11" fill="#9aa3b2">6월</text><text x="498.7" y="318" font-size="11" fill="#9aa3b2">7월</text><text x="568.9" y="318" font-size="11" fill="#9aa3b2">8월</text><line x1="46" y1="106.80000000000001" x2="585" y2="106.80000000000001" stroke="#7048e8" stroke-dasharray="2 4"/><text x="585" y="100.80000000000001" text-anchor="end" font-size="11" font-weight="700" fill="#7048e8">1차 범위 70%</text><polyline fill="none" stroke="#aab3c2" stroke-width="2.5" stroke-dasharray="6 5" points="46.0,300.0 412.2,106.8 569.1,24.0"/><text x="565.1" y="14.0" text-anchor="end" font-size="12" font-weight="700" fill="#8f99ab">기존 7/30</text><polyline fill="none" stroke="#2457ff" stroke-width="3" points="46.0,300.0 77.7,300.0 141.1,280.7 267.9,106.8 283.8,106.8 363.1,32.3 378.9,24.0"/><circle cx="141.1" cy="280.7" r="5" fill="#fff" stroke="#2457ff" stroke-width="2.5"/><text x="133.1" y="272.7" text-anchor="end" font-size="12" font-weight="800" fill="#2457ff">M1 7%</text><circle cx="283.8" cy="106.8" r="5" fill="#fff" stroke="#2457ff" stroke-width="2.5"/><text x="273.8" y="96.8" text-anchor="end" font-size="12" font-weight="800" fill="#2457ff">M3 3/26</text><circle cx="378.9" cy="24.0" r="5" fill="#fff" stroke="#2457ff" stroke-width="2.5"/><text x="388.9" y="42.0" text-anchor="start" font-size="12" font-weight="800" fill="#2457ff">M4 5/7</text></svg>
-    </div>
-    <div>
-      <table class="kt">
-        <tr><th>지표</th><th style="width:96px">목표 (초안)</th><th style="width:96px">출처</th></tr>
-        <tr><td><b style="color:var(--ink)">루프 Task 사람 시간</b> (페어 대비)</td><td><b>≤ 40%</b></td><td>루프 로그</td></tr>
-        <tr><td>루프 모드 비중 (공수)</td><td><b>≥ 80%</b></td><td>Task 분류</td></tr>
-        <tr><td>누적 진척 vs 목표선</td><td><b>≥ 100%</b></td><td>Graph DB</td></tr>
-        <tr><td>PR당 리뷰 시간 (페어 대비)</td><td><b>≤ 67%</b></td><td>PR 리뷰</td></tr>
-        <tr><td>정밀 재리뷰 결함 누락률</td><td><b>≤ 5%</b></td><td>재리뷰 샘플</td></tr>
-        <tr><td>CI 1차 통과율</td><td><b>≥ 60%</b></td><td>CI</td></tr>
-        <tr><td>G3 사람 반려율</td><td><b>≤ 20%</b></td><td>PR 리뷰</td></tr>
-      </table>
-      <p class="sub" style="font-size:12.5px;margin-top:10px">목표값은 P1 A/B 실측 후 M1에서 확정</p>
-    </div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>15</span></div>
-</section>
-
-<!-- 10. 진척률 -->
-<section class="slide c">
-  <header><div class="kicker">Progress Tracking</div><h2>진척률은 Task 개수가 아니라 Spec 상태로 본다</h2></header>
-  <div class="state">
-    <div class="st" style="background:#8f99ab"><b>Approved</b><small>Gate 1 승인</small></div>
-    <div class="st" style="background:#91a7ff"><b>In Dev</b><small>Task 1건 이상 진행</small></div>
-    <div class="st" style="background:var(--brand)"><b>Implemented</b><small>연결 Task 전부 머지</small></div>
-    <div class="st" style="background:var(--teal)"><b>Verified</b><small>수용기준 테스트 전부 통과</small></div>
-  </div>
-  <div class="card" style="background:#fff;margin-top:24px;padding:20px 24px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="margin:0">업무 영역별 Spec 진척 <span class="tag" style="background:var(--soft);color:var(--sub);font-weight:600">예시 화면 · 값은 Graph DB 집계</span></h3>
-      <div class="legend"><span><i style="background:var(--teal)"></i>Verified</span><span><i style="background:var(--brand)"></i>Implemented</span><span><i style="background:#91a7ff"></i>In Dev</span><span><i style="background:#c5cbd6"></i>Approved</span></div>
-    </div>
-    <div class="vflow" style="gap:18px">
-      <div class="srow"><span>인증 · 전송요구</span><div class="sbar"><span style="width:40%;background:var(--teal)"></span><span style="width:25%;background:var(--brand)"></span><span style="width:20%;background:#91a7ff"></span><span style="width:15%;background:#c5cbd6"></span></div><span class="sub">40%</span></div>
-      <div class="srow"><span>정보 수집</span><div class="sbar"><span style="width:20%;background:var(--teal)"></span><span style="width:20%;background:var(--brand)"></span><span style="width:35%;background:#91a7ff"></span><span style="width:25%;background:#c5cbd6"></span></div><span class="sub">20%</span></div>
-      <div class="srow"><span>정기 전송 배치</span><div class="sbar"><span style="width:10%;background:var(--teal)"></span><span style="width:15%;background:var(--brand)"></span><span style="width:30%;background:#91a7ff"></span><span style="width:45%;background:#c5cbd6"></span></div><span class="sub">10%</span></div>
-      <div class="srow"><span>조회 API</span><div class="sbar"><span style="width:5%;background:var(--teal)"></span><span style="width:10%;background:var(--brand)"></span><span style="width:25%;background:#91a7ff"></span><span style="width:60%;background:#c5cbd6"></span></div><span class="sub">5%</span></div>
-    </div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>16</span></div>
-</section>
-
-<!-- GO/NO-GO -->
-<section class="slide">
-  <header style="margin-bottom:18px"><div class="kicker">Governance</div><h2>안 되면 빨리 돌아간다: 운영 리듬과 Go / No-Go</h2></header>
-  <div class="grid" style="grid-template-columns:0.9fr 1.1fr;gap:22px">
-    <div class="card" style="background:#fff">
-      <h3>운영 리듬</h3>
-      <table class="kt">
-        <tr><td style="width:70px"><b>매일</b></td><td>루프 실행 · 에스컬레이션 처리</td><td class="sub" style="width:90px">Owner</td></tr>
-        <tr><td><b>주간</b></td><td>KPI · 진척 곡선 · 하네스 개선</td><td class="sub">PM · PL</td></tr>
-        <tr><td><b>격주</b></td><td>스티어링 보고 · 이슈 결정</td><td class="sub">PMO</td></tr>
-        <tr><td><b>M1 · M2</b></td><td>Go / No-Go · 범위 · 인력 조정</td><td class="sub">스티어링</td></tr>
-      </table>
-      <div class="callout" style="font-size:13.5px;margin-top:14px"><b>M2 · 3/12</b> 추가 요구 마감 · 1차 누적 &lt; 80% → 버퍼 투입 · 범위 · 인력 조정</div>
-    </div>
-    <div class="vflow" style="gap:10px">
-      <div class="kicker" style="color:var(--human);margin:0">M1 · 1/22 판정 · P1 A/B 실측 (기준 초안)</div>
-      <div class="dec" style="border-color:var(--teal);background:var(--teal-soft)"><b style="color:var(--teal)">GO</b> · 루프 Task 사람 시간 페어 대비 <b>≥ 50%</b> 감소<p>→ P2 전면 적용 · 3/26 목표 유지</p></div>
-      <div class="dec" style="border-color:#f0a020;background:#fff8e6"><b style="color:#a35a00">조건부</b> · 25 – 50% 감소<p>→ 1차 완료일 4월 중으로 재산정 · 저위험 영역 중심 루프</p></div>
-      <div class="dec" style="border-color:var(--p4);background:var(--p4s)"><b style="color:var(--p4)">NO-GO</b> · 25% 미만<p>→ 페어 중심 복귀 · 기존 일정 유지 (Spec · 검사기는 페어에서 재사용)</p></div>
-    </div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>17</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>18</span></div>
 </section>
 
 <!-- 11. QA 대비 -->
@@ -935,7 +912,81 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="qn" style="border:2px solid var(--human);background:var(--human-soft)">🧑 재검증<small>테스터 종료</small></div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>18</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>19</span></div>
+</section>
+
+<!-- KPI -->
+<section class="slide">
+  <header style="margin-bottom:16px"><div class="kicker">KPI</div><h2>매주 같은 숫자로 목표 대비 위치를 본다</h2></header>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="card" style="background:#fff;padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">누적 진척 (전체 범위 · Verified 기준)</h3>
+      <div class="legend"><span><i style="background:var(--brand)"></i>목표</span><span><i style="background:#aab3c2"></i>기존</span></div></div>
+      <svg viewBox="0 0 600 360" width="100%" role="img" aria-label="기존 계획 대비 목표 누적 진척 곡선"><line x1="46" y1="300.0" x2="585" y2="300.0" stroke="#eef1f5"/><text x="38" y="304.0" text-anchor="end" font-size="11" fill="#9aa3b2">0%</text><line x1="46" y1="231.0" x2="585" y2="231.0" stroke="#eef1f5"/><text x="38" y="235.0" text-anchor="end" font-size="11" fill="#9aa3b2">25%</text><line x1="46" y1="162.0" x2="585" y2="162.0" stroke="#eef1f5"/><text x="38" y="166.0" text-anchor="end" font-size="11" fill="#9aa3b2">50%</text><line x1="46" y1="93.0" x2="585" y2="93.0" stroke="#eef1f5"/><text x="38" y="97.0" text-anchor="end" font-size="11" fill="#9aa3b2">75%</text><line x1="46" y1="24.0" x2="585" y2="24.0" stroke="#eef1f5"/><text x="38" y="28.0" text-anchor="end" font-size="11" fill="#9aa3b2">100%</text><text x="48.0" y="318" font-size="11" fill="#9aa3b2">12월</text><text x="88.8" y="318" font-size="11" fill="#9aa3b2">1월</text><text x="159.0" y="318" font-size="11" fill="#9aa3b2">2월</text><text x="222.4" y="318" font-size="11" fill="#9aa3b2">3월</text><text x="292.6" y="318" font-size="11" fill="#9aa3b2">4월</text><text x="360.5" y="318" font-size="11" fill="#9aa3b2">5월</text><text x="430.7" y="318" font-size="11" fill="#9aa3b2">6월</text><text x="498.7" y="318" font-size="11" fill="#9aa3b2">7월</text><text x="568.9" y="318" font-size="11" fill="#9aa3b2">8월</text><line x1="46" y1="106.80000000000001" x2="585" y2="106.80000000000001" stroke="#7048e8" stroke-dasharray="2 4"/><text x="585" y="100.80000000000001" text-anchor="end" font-size="11" font-weight="700" fill="#7048e8">1차 범위 70%</text><polyline fill="none" stroke="#aab3c2" stroke-width="2.5" stroke-dasharray="6 5" points="46.0,300.0 412.2,106.8 569.1,24.0"/><text x="565.1" y="14.0" text-anchor="end" font-size="12" font-weight="700" fill="#8f99ab">기존 7/30</text><polyline fill="none" stroke="#2457ff" stroke-width="3" points="46.0,300.0 77.7,300.0 141.1,280.7 267.9,106.8 283.8,106.8 363.1,32.3 378.9,24.0"/><circle cx="141.1" cy="280.7" r="5" fill="#fff" stroke="#2457ff" stroke-width="2.5"/><text x="133.1" y="272.7" text-anchor="end" font-size="12" font-weight="800" fill="#2457ff">M1 7%</text><circle cx="283.8" cy="106.8" r="5" fill="#fff" stroke="#2457ff" stroke-width="2.5"/><text x="273.8" y="96.8" text-anchor="end" font-size="12" font-weight="800" fill="#2457ff">M3 3/26</text><circle cx="378.9" cy="24.0" r="5" fill="#fff" stroke="#2457ff" stroke-width="2.5"/><text x="388.9" y="42.0" text-anchor="start" font-size="12" font-weight="800" fill="#2457ff">M4 5/7</text></svg>
+    </div>
+    <div>
+      <table class="kt">
+        <tr><th>지표</th><th style="width:96px">목표 (초안)</th><th style="width:96px">출처</th></tr>
+        <tr><td><b style="color:var(--ink)">루프 Task 사람 시간</b> (페어 대비)</td><td><b>≤ 40%</b></td><td>루프 로그</td></tr>
+        <tr><td>루프 모드 비중 (공수)</td><td><b>≥ 80%</b></td><td>Task 분류</td></tr>
+        <tr><td>누적 진척 vs 목표선</td><td><b>≥ 100%</b></td><td>Graph DB</td></tr>
+        <tr><td>PR당 리뷰 시간 (페어 대비)</td><td><b>≤ 67%</b></td><td>PR 리뷰</td></tr>
+        <tr><td>정밀 재리뷰 결함 누락률</td><td><b>≤ 5%</b></td><td>재리뷰 샘플</td></tr>
+        <tr><td>CI 1차 통과율</td><td><b>≥ 60%</b></td><td>CI</td></tr>
+        <tr><td>G3 사람 반려율</td><td><b>≤ 20%</b></td><td>PR 리뷰</td></tr>
+      </table>
+      <p class="sub" style="font-size:12.5px;margin-top:10px">목표값은 P1 A/B 실측 후 M1에서 확정</p>
+    </div>
+  </div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>20</span></div>
+</section>
+
+<!-- 10. 진척률 -->
+<section class="slide c">
+  <header><div class="kicker">Progress Tracking</div><h2>진척률은 Task 개수가 아니라 Spec 상태로 본다</h2></header>
+  <div class="state">
+    <div class="st" style="background:#8f99ab"><b>Approved</b><small>Gate 1 승인</small></div>
+    <div class="st" style="background:#91a7ff"><b>In Dev</b><small>Task 1건 이상 진행</small></div>
+    <div class="st" style="background:var(--brand)"><b>Implemented</b><small>연결 Task 전부 머지</small></div>
+    <div class="st" style="background:var(--teal)"><b>Verified</b><small>수용기준 테스트 전부 통과</small></div>
+  </div>
+  <div class="card" style="background:#fff;margin-top:24px;padding:20px 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="margin:0">업무 영역별 Spec 진척 <span class="tag" style="background:var(--soft);color:var(--sub);font-weight:600">예시 화면 · 값은 Graph DB 집계</span></h3>
+      <div class="legend"><span><i style="background:var(--teal)"></i>Verified</span><span><i style="background:var(--brand)"></i>Implemented</span><span><i style="background:#91a7ff"></i>In Dev</span><span><i style="background:#c5cbd6"></i>Approved</span></div>
+    </div>
+    <div class="vflow" style="gap:18px">
+      <div class="srow"><span>인증 · 전송요구</span><div class="sbar"><span style="width:40%;background:var(--teal)"></span><span style="width:25%;background:var(--brand)"></span><span style="width:20%;background:#91a7ff"></span><span style="width:15%;background:#c5cbd6"></span></div><span class="sub">40%</span></div>
+      <div class="srow"><span>정보 수집</span><div class="sbar"><span style="width:20%;background:var(--teal)"></span><span style="width:20%;background:var(--brand)"></span><span style="width:35%;background:#91a7ff"></span><span style="width:25%;background:#c5cbd6"></span></div><span class="sub">20%</span></div>
+      <div class="srow"><span>정기 전송 배치</span><div class="sbar"><span style="width:10%;background:var(--teal)"></span><span style="width:15%;background:var(--brand)"></span><span style="width:30%;background:#91a7ff"></span><span style="width:45%;background:#c5cbd6"></span></div><span class="sub">10%</span></div>
+      <div class="srow"><span>조회 API</span><div class="sbar"><span style="width:5%;background:var(--teal)"></span><span style="width:10%;background:var(--brand)"></span><span style="width:25%;background:#91a7ff"></span><span style="width:60%;background:#c5cbd6"></span></div><span class="sub">5%</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>21</span></div>
+</section>
+
+<!-- GO/NO-GO -->
+<section class="slide">
+  <header style="margin-bottom:18px"><div class="kicker">Governance</div><h2>안 되면 빨리 돌아간다: 운영 리듬과 Go / No-Go</h2></header>
+  <div class="grid" style="grid-template-columns:0.9fr 1.1fr;gap:22px">
+    <div class="card" style="background:#fff">
+      <h3>운영 리듬</h3>
+      <table class="kt">
+        <tr><td style="width:70px"><b>매일</b></td><td>루프 실행 · 에스컬레이션 처리</td><td class="sub" style="width:90px">Owner</td></tr>
+        <tr><td><b>주간</b></td><td>KPI · 진척 곡선 · 하네스 개선</td><td class="sub">PM · PL</td></tr>
+        <tr><td><b>격주</b></td><td>스티어링 보고 · 이슈 결정</td><td class="sub">PMO</td></tr>
+        <tr><td><b>M1 · M2</b></td><td>Go / No-Go · 범위 · 인력 조정</td><td class="sub">스티어링</td></tr>
+      </table>
+      <div class="callout" style="font-size:13.5px;margin-top:14px"><b>M2 · 3/12</b> 추가 요구 마감 · 1차 누적 &lt; 80% → 버퍼 투입 · 범위 · 인력 조정</div>
+    </div>
+    <div class="vflow" style="gap:10px">
+      <div class="kicker" style="color:var(--human);margin:0">M1 · 1/22 판정 · P1 A/B 실측 (기준 초안)</div>
+      <div class="dec" style="border-color:var(--teal);background:var(--teal-soft)"><b style="color:var(--teal)">GO</b> · 루프 Task 사람 시간 페어 대비 <b>≥ 50%</b> 감소<p>→ P2 전면 적용 · 3/26 목표 유지</p></div>
+      <div class="dec" style="border-color:#f0a020;background:#fff8e6"><b style="color:#a35a00">조건부</b> · 25 – 50% 감소<p>→ 1차 완료일 4월 중으로 재산정 · 저위험 영역 중심 루프</p></div>
+      <div class="dec" style="border-color:var(--p4);background:var(--p4s)"><b style="color:var(--p4)">NO-GO</b> · 25% 미만<p>→ 페어 중심 복귀 · 기존 일정 유지 (Spec · 검사기는 페어에서 재사용)</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>22</span></div>
 </section>
 
 <!-- SDD RISK -->
@@ -952,7 +1003,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <tr><td>하네스 구축 지연</td><td>P1 4주 안에 검사기 미완 → 전체 지연</td><td>검사기 우선순위화 · 미완 영역은 페어 유지</td></tr>
     <tr><td>보안 · 실행 환경</td><td>개인신용정보 · 사내망 제약으로 에이전트 실행 제한</td><td>실행 환경 · 데이터 반출 정책 P0에서 확정</td></tr>
   </table>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>19</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>23</span></div>
 </section>
 
 <!-- 12. 리스크 -->
@@ -968,7 +1019,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div class="rk"><div class="r">⚠️ 추가 요구 지연 유입</div><div class="ar">→</div><div class="m">3/12 마감 · 이후는 QA 기간 또는 2차</div></div>
     <div class="rk"><div class="r">⚠️ 그래프 ↔ 코드 불일치</div><div class="ar">→</div><div class="m">머지마다 인덱싱 · TASK-ID 없는 PR 차단</div></div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>20</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>24</span></div>
 </section>
 
 <!-- 13. Next -->
@@ -998,7 +1049,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       </ul>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>21</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>25</span></div>
 </section>
 
 
