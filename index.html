@@ -338,13 +338,13 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span>Harness Engineering</span>
     <span>Loop Engineering</span>
   </div>
-  <div class="foot"><span>초안 v1.4 · 2026.11</span><span>내부 검토용</span></div>
+  <div class="foot"><span>초안 v1.5 · 2026.11</span><span>내부 검토용</span></div>
 </section>
 
 <!-- AGENDA -->
 <section class="slide c">
   <header><div class="kicker">Contents</div><h2>목표 → 일정 → 실행계획</h2></header>
-  <div class="agenda"><div class="ag"><div class="n">01</div><h3>목표</h3><p>무엇을, 얼마나 줄이나</p><ol><li>현재 위치</li><li>목표 · 개발 완료 4월 초</li><li>단축 근거 · 사람 시간 70% 절감</li><li>기다리지 않는 구조 · Mock · 잠정안</li></ol></div><div class="ag"><div class="n">02</div><h3>일정</h3><p>언제, 어떤 순서로</p><ol><li>마스터 일정 · 마일스톤</li><li>단계별 범위 · 활동 · 종료 기준</li><li>P0 · 시나리오 & Task 3주</li></ol></div><div class="ag"><div class="n">03</div><h3>실행계획</h3><p>어떻게 하고, 어떻게 관리하나</p><ol><li>3대 축 · 페르소나</li><li>루프 · 사람 게이트 · 하네스</li><li>Code Graph · QA 대비</li><li>KPI · 진척 · 조기 경보</li><li>리스크 · 다음 단계</li></ol></div></div>
+  <div class="agenda"><div class="ag"><div class="n">01</div><h3>목표</h3><p>무엇을, 얼마나 줄이나</p><ol><li>목표 · 개발 완료 4월 초</li><li>단축 근거 · 사람 시간 70% 절감</li><li>기다리지 않는 구조 · Mock · 잠정안</li></ol></div><div class="ag"><div class="n">02</div><h3>일정</h3><p>언제, 어떤 순서로</p><ol><li>마스터 일정 · 마일스톤</li><li>단계별 범위 · 활동 · 종료 기준</li><li>P0 · 시나리오 & Task 3주</li></ol></div><div class="ag"><div class="n">03</div><h3>실행계획</h3><p>어떻게 하고, 어떻게 관리하나</p><ol><li>현재 위치 · 지금 할 일</li><li>3대 축 · 페르소나</li><li>루프 · 사람 게이트 · 하네스</li><li>Code Graph · QA 대비</li><li>KPI · 진척 · 조기 경보</li><li>리스크 · 다음 단계</li></ol></div></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>01</span></div>
 </section>
 
@@ -353,43 +353,10 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <div class="num">01</div>
   <h1>목표</h1>
   <div class="lead">무엇을, 얼마나 줄이나</div>
-  <div class="toc"><span>현재 위치</span><span>목표 · 개발 완료 4월 초</span><span>단축 근거 · 사람 시간 70% 절감</span><span>Mock · 잠정 결정안</span></div>
+  <div class="toc"><span>목표 · 개발 완료 4월 초</span><span>단축 근거 · 사람 시간 70% 절감</span><span>Mock · 잠정 결정안</span></div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>02</span></div>
 </section>
 
-<!-- 2. 현재 위치 -->
-<section class="slide c">
-  <header><div class="kicker">Where we are</div><h2>설계까지 끝났다. 이제 설계를 실행 가능한 시나리오로 바꾼다</h2></header>
-  <div class="road">
-    <div class="st d"><div class="n">01</div><b>요구사항 정의</b></div>
-    <div class="st d"><div class="n">02</div><b>기능 목록</b></div>
-    <div class="st d"><div class="n">03</div><b>프로그램 설계</b></div>
-    <div class="st now"><div class="n">04 · NOW · 3주</div><b>시나리오 & Task</b><small>실행 가능한 Spec</small></div>
-    <div class="st nx"><div class="n">05</div><b>AI 개발 루프</b><small>Task 단위</small></div>
-    <div class="st nx"><div class="n">06</div><b>Code Graph · QA</b><small>추적 · 검증</small></div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 90px 1.25fr;gap:0;margin-top:40px;align-items:stretch">
-    <div class="doc" style="background:var(--soft)">
-      <div class="kicker" style="color:var(--sub)">FOR HUMANS</div>
-      <h3 style="font-size:20px">📄 설계서</h3>
-      <div style="margin-top:8px">
-        <span class="chip">맥락 전제</span><span class="chip">암묵지</span><span class="chip">자연어 서술</span><span class="chip">예외 누락 가능</span>
-      </div>
-      <p class="sub" style="margin-top:14px;font-size:14px">LLM은 적힌 것만 안다 → 빈칸은 <b style="color:var(--ink)">지어낸다</b></p>
-    </div>
-    <div class="big-arrow">➜</div>
-    <div class="doc" style="border:2px solid var(--p1);background:var(--p1s)">
-      <div class="kicker" style="color:var(--p1)">FOR AI · 실행 가능 · SSOT</div>
-      <h3 style="font-size:20px">🧪 시나리오 = Spec <span class="mono" style="font-size:13px;color:var(--p1)">Task와 1:1</span></h3>
-      <div style="margin-top:8px">
-        <span class="chip p">Given / When / Then</span><span class="chip p">정상 · 예외 · 경계</span><span class="chip p">권한</span><span class="chip p">표준 오류코드</span><span class="chip p">공통 완료조건 (비기능)</span>
-      </div>
-      <p class="sub" style="margin-top:14px;font-size:14px">업무 이해도 높은 개발자가 작성 · <b style="color:var(--ink)">통과 = 완료</b></p>
-    </div>
-  </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>03</span></div>
-</section>
 
 <!-- GOAL -->
 <section class="slide c">
@@ -419,7 +386,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
       <div class="sub" style="font-size:13.5px;margin-top:4px">4/5~ 착수 · 개발 시나리오를 그대로 QA 세트로 재사용</div>
     </div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>04</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>03</span></div>
 </section>
 
 <!-- WHY 30 -->
@@ -453,7 +420,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   </div>
   <p style="font-size:12.5px;margin-top:10px"><b>코드 검수</b> = 사람이 코드를 하나하나 검수하고 리스크를 검토 &nbsp;|&nbsp; <b>시나리오 루프</b> = 같은 기준을 테스트 시나리오에 담아 결과로 판정 <span class="sub">(상세는 03 실행계획)</span></p>
   <p class="sub" style="font-size:12px;margin-top:4px">※ 비율은 가정 · 전 Task 루프 적용 (고위험은 루프 + 코드 검수) · 시나리오 10은 정보 API 유형별 템플릿 전제 · 연계 · 협의는 Mock · 잠정안 (다음 장) · 착수 4주 실측 (1/29)으로 보정</p>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>05</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>04</span></div>
 </section>
 
 <!-- MOCK -->
@@ -498,7 +465,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     </div>
   </div>
   <div class="callout" style="margin-top:14px;font-size:14px"><b>1차 개발 완료</b> = Mock · 잠정 결정안 기준 시나리오 100% 통과 · 확정 반영과 실연동 전환은 3월 (P2 병행)</div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>06</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>05</span></div>
 </section>
 
 <!-- SECTION 02 -->
@@ -507,7 +474,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <h1>일정</h1>
   <div class="lead">언제, 어떤 순서로</div>
   <div class="toc"><span>마스터 일정 · 마일스톤</span><span>단계별 범위 · 활동 · 종료 기준</span><span>P0 · 시나리오 & Task 3주</span></div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>07</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>06</span></div>
 </section>
 
 <!-- MASTER SCHEDULE -->
@@ -532,7 +499,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <span class="chip"><b style="color:var(--p2)">P2</b> 추가 요구 · 확정 반영 3/2–3/26 · 4주</span>
     <span class="chip"><b style="color:var(--teal)">P3</b> 안정화 3/29–4/2 · 1주</span>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>08</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>07</span></div>
 </section>
 
 <!-- PHASE PLAN -->
@@ -544,7 +511,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div class="ph-card"><div class="hd" style="background:var(--p2)"><b>P2 · 추가 요구 · 확정 반영</b><small>3/2 – 3/26 · 4주</small></div><div class="bd"><div class="sc">2/19까지 승인된 추가 요구</div><ul><li>잠정안 → 확정안 diff 반영</li><li>Mock → 실연동 전환</li><li>그래프 영향도 → 회귀 실행</li></ul><div class="ex">Exit · 추가 요구 시나리오 100% 통과</div></div></div>
     <div class="ph-card"><div class="hd" style="background:var(--teal)"><b>P3 · 안정화</b><small>3/29 – 4/2 · 1주</small></div><div class="bd"><div class="sc">잔여 · 결함</div><ul><li>실연동 점검 · 잔여 결함 정리</li><li>시나리오 → QA 세트 인계</li><li>통합테스트 환경 인계</li></ul><div class="ex">Exit · M4 · 전체 개발 완료</div></div></div>
   </div>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>09</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>08</span></div>
 </section>
 
 <!-- 5. 2주 계획 -->
@@ -574,7 +541,7 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
     <div style="font-size:14px"><b>Exit</b> <span class="sub">— 공통 완료조건 · 1차 시나리오 승인 · 유형별 템플릿 · 의존 순환 0</span></div>
   </div>
   <p class="sub" style="font-size:12.5px;margin-top:6px">W3 = 개발 1개월 단축을 위한 선투자 · 12/25 · 1/1 휴일 제외</p>
-  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>10</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>09</span></div>
 </section>
 
 <!-- SECTION 03 -->
@@ -582,7 +549,40 @@ body:not(.present) #prev,body:not(.present) #next{display:none}
   <div class="num">03</div>
   <h1>실행계획</h1>
   <div class="lead">어떻게 하고, 어떻게 관리하나</div>
-  <div class="toc"><span>3대 축 · 페르소나</span><span>루프 · 사람 게이트 · 하네스</span><span>Code Graph · QA 대비</span><span>KPI · 진척 · 조기 경보</span><span>리스크 · 다음 단계</span></div>
+  <div class="toc"><span>현재 위치 · 지금 할 일</span><span>3대 축 · 페르소나</span><span>루프 · 사람 게이트 · 하네스</span><span>Code Graph · QA 대비</span><span>KPI · 진척 · 조기 경보</span><span>리스크 · 다음 단계</span></div>
+  <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>10</span></div>
+</section>
+<!-- 2. 현재 위치 -->
+<section class="slide c">
+  <header><div class="kicker">Where we are</div><h2>설계까지 끝났다. 이제 설계를 실행 가능한 시나리오로 바꾼다</h2></header>
+  <div class="road">
+    <div class="st d"><div class="n">01</div><b>요구사항 정의</b></div>
+    <div class="st d"><div class="n">02</div><b>기능 목록</b></div>
+    <div class="st d"><div class="n">03</div><b>프로그램 설계</b></div>
+    <div class="st now"><div class="n">04 · NOW · 3주</div><b>시나리오 & Task</b><small>실행 가능한 Spec</small></div>
+    <div class="st nx"><div class="n">05</div><b>AI 개발 루프</b><small>Task 단위</small></div>
+    <div class="st nx"><div class="n">06</div><b>Code Graph · QA</b><small>추적 · 검증</small></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 90px 1.25fr;gap:0;margin-top:40px;align-items:stretch">
+    <div class="doc" style="background:var(--soft)">
+      <div class="kicker" style="color:var(--sub)">FOR HUMANS</div>
+      <h3 style="font-size:20px">📄 설계서</h3>
+      <div style="margin-top:8px">
+        <span class="chip">맥락 전제</span><span class="chip">암묵지</span><span class="chip">자연어 서술</span><span class="chip">예외 누락 가능</span>
+      </div>
+      <p class="sub" style="margin-top:14px;font-size:14px">LLM은 적힌 것만 안다 → 빈칸은 <b style="color:var(--ink)">지어낸다</b></p>
+    </div>
+    <div class="big-arrow">➜</div>
+    <div class="doc" style="border:2px solid var(--p1);background:var(--p1s)">
+      <div class="kicker" style="color:var(--p1)">FOR AI · 실행 가능 · SSOT</div>
+      <h3 style="font-size:20px">🧪 시나리오 = Spec <span class="mono" style="font-size:13px;color:var(--p1)">Task와 1:1</span></h3>
+      <div style="margin-top:8px">
+        <span class="chip p">Given / When / Then</span><span class="chip p">정상 · 예외 · 경계</span><span class="chip p">권한</span><span class="chip p">표준 오류코드</span><span class="chip p">공통 완료조건 (비기능)</span>
+      </div>
+      <p class="sub" style="margin-top:14px;font-size:14px">업무 이해도 높은 개발자가 작성 · <b style="color:var(--ink)">통과 = 완료</b></p>
+    </div>
+  </div>
   <div class="foot"><span>AI-Driven 마이데이터 개발 수행 계획</span><span>11</span></div>
 </section>
 
